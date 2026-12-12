@@ -20,7 +20,7 @@
  <div class="cover-card">
   <div class="eyebrow">The Wedding Of</div>
   <h1 class="serif">Arin <span class="script">&</span><br>Miftah</h1>
-  <p>12 · 12 · 2026</p>
+  <p>01 · 05 · 2030</p>
   <div class="ornament">✧</div>
   <p class="cover-date">Kepada Yth. Bapak/Ibu/Saudara/i</p>
   <button class="open-btn" id="openInvite">Buka Undangan</button>
@@ -31,7 +31,7 @@
   <div>
    <div class="eyebrow">A celebration of love</div>
    <img class="hero-photo" src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1000&q=85" alt="Pasangan pengantin">
-   <div class="hero-content"><div class="eyebrow">The Wedding Of</div><h2>Arin <span class="script">&</span> Miftah</h2><div class="date">12 DESEMBER 2026</div></div>
+   <div class="hero-content"><div class="eyebrow">The Wedding Of</div><h2>Arin <span class="script">&</span> Miftah</h2><div class="date">01 MEI 2030</div></div>
   </div>
  </section>
  <section class="section quote"><div class="inner fade"><div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><blockquote>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram di sampingnya.”</blockquote><p class="lead">(QS. Ar-Rum: 21)</p></div></section>
@@ -44,8 +44,8 @@
  </div></section>
  <section class="section quote"><div class="inner fade"><div class="eyebrow">Save The Date</div><h2>Menuju Hari Bahagia</h2><p class="lead">Dengan penuh rasa syukur, kami mengundang Anda untuk menjadi bagian dari hari istimewa kami.</p><div class="countdown" id="countdown"><div class="time"><strong>--</strong><span>Hari</span></div><div class="time"><strong>--</strong><span>Jam</span></div><div class="time"><strong>--</strong><span>Menit</span></div><div class="time"><strong>--</strong><span>Detik</span></div></div><button class="outline-btn" id="calendarBtn">Tambah ke Kalender</button></div></section>
  <section class="section"><div class="inner fade"><div class="eyebrow">Wedding Event</div><h2>Waktu & Tempat</h2><div class="event-grid">
-  <article class="event"><div class="eyebrow">Akad Nikah</div><h3>Sabtu</h3><p>12 Desember 2026<br>08.00 WIB – Selesai</p><p>Tempat acara<br>Alamat lengkap lokasi</p><a class="outline-btn" href="https://maps.google.com" target="_blank" rel="noopener">Petunjuk Lokasi</a></article>
-  <article class="event"><div class="eyebrow">Resepsi</div><h3>Sabtu</h3><p>12 Desember 2026<br>11.00 WIB – Selesai</p><p>Tempat acara<br>Alamat lengkap lokasi</p><a class="outline-btn" href="https://maps.google.com" target="_blank" rel="noopener">Petunjuk Lokasi</a></article>
+  <article class="event"><div class="eyebrow">Akad Nikah</div><h3>Rabu</h3><p>01 Mei 2030<br>08.00 WIB – Selesai</p><p>Tempat acara<br>Alamat lengkap lokasi</p><a class="outline-btn" href="https://maps.google.com" target="_blank" rel="noopener">Petunjuk Lokasi</a></article>
+  <article class="event"><div class="eyebrow">Resepsi</div><h3>Rabu</h3><p>01 Mei 2030<br>11.00 WIB – Selesai</p><p>Tempat acara<br>Alamat lengkap lokasi</p><a class="outline-btn" href="https://maps.google.com" target="_blank" rel="noopener">Petunjuk Lokasi</a></article>
  </div></div></section>
  <section class="section gallery"><div class="inner fade"><div class="eyebrow">Our Moments</div><h2>Galeri Bahagia</h2><p class="lead">Setiap momen adalah cerita yang ingin kami kenang selamanya.</p><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Dekorasi pernikahan"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=800&q=85" alt="Momen pasangan"></div></div></section>
  <section class="section"><div class="inner fade"><div class="eyebrow">Wedding Wishes</div><h2>Konfirmasi Kehadiran</h2><p class="lead">Mohon isi konfirmasi kehadiran dan tuliskan doa terbaik untuk kami.</p><form class="rsvp-box" id="rsvpForm"><label>Nama</label><input name="name" required placeholder="Nama Anda"><label>Konfirmasi Kehadiran</label><select name="attendance"><option value="Hadir">Ya, saya akan hadir</option><option value="Tidak hadir">Maaf, belum bisa hadir</option></select><label>Jumlah tamu</label><select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select><label>Ucapan & doa</label><textarea name="message" placeholder="Tuliskan ucapan terbaik..."></textarea><button class="submit" type="submit">Kirim Konfirmasi</button></form></div></section>
@@ -56,12 +56,12 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s);
-const eventDate=new Date('2026-12-12T08:00:00+07:00');
+const eventDate=new Date('2030-05-01T08:00:00+07:00');
 function toast(msg){const el=$('#toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2800)}
 $('#openInvite').addEventListener('click',()=>{$('#cover').style.display='none';$('#site').classList.remove('hidden-site');window.scrollTo(0,0);$('#backTop').style.display='block';});
 function tick(){let ms=Math.max(0,eventDate-Date.now());let vals=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];$('#countdown').innerHTML=vals.map((v,i)=>'<div class="time"><strong>'+String(v).padStart(2,'0')+'</strong><span>'+['Hari','Jam','Menit','Detik'][i]+'</span></div>').join('')}
 tick();setInterval(tick,1000);
-$('#calendarBtn').addEventListener('click',()=>{const start='20261212T010000Z',end='20261212T050000Z';const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pernikahan Arin & Miftah')+'&dates='+start+'/'+end+'&details='+encodeURIComponent('Undangan pernikahan Arin & Miftah');window.open(url,'_blank','noopener')});
+$('#calendarBtn').addEventListener('click',()=>{const start='20300501T010000Z',end='20300501T050000Z';const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pernikahan Arin & Miftah')+'&dates='+start+'/'+end+'&details='+encodeURIComponent('Undangan pernikahan Arin & Miftah');window.open(url,'_blank','noopener')});
 $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);toast('Terima kasih, '+d.get('name')+'! Konfirmasi demo berhasil dicatat.');e.currentTarget.reset()});
 $('#copyAccount').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('1234567890');toast('Nomor rekening contoh berhasil disalin.')}catch(e){toast('Nomor rekening contoh: 1234567890')}});
 $('#backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
