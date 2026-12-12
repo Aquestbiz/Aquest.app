@@ -1503,13 +1503,36 @@ async function loadTemplateCatalog(seedIfEmpty=false){
  const fallback=templates.map(t=>({...t,active:true}));
  try{
   const snap=await db.ref('templateCatalog').once('value');
-  if(snap.exists()){const remote=Object.entries(snap.val()||{}).map(([id,t])=>({...t,id,active:t.active!==false}));const builtins=fallback.map(base=>{const saved=remote.find(x=>x.id===base.id);return saved?{...base,...saved}:base});const extras=remote.filter(x=>!fallback.some(base=>base.id===x.id));templates=[...builtins,...extras];return}
-  if(seedIfEmpty&&isAdmin){
-   const initial={};fallback.forEach(t=>{const id=t.id;initial[id]={name:t.name,style:t.style,price:t.price,desc:t.desc,active:true,createdAt:Date.now(),updatedAt:Date.now()}});
-   await db.ref('templateCatalog').set(initial);
-   templates=fallback;
-  }else templates=fallback;
- }catch(err){console.warn('Katalog template Firebase belum dapat dimuat:',err);templates=fallback}
+  const stored=snap.val()||{};
+  const deleted=stored._deleted||{};
+  delete stored._deleted;
+  // Saat admin masuk, simpan semua template bawaan yang belum ada di katalog.
+  // Penanda _deleted mencegah template yang sengaja dihapus muncul kembali.
+  if(isAdmin){
+   const missing={};
+   fallback.forEach(t=>{
+    if(!Object.prototype.hasOwnProperty.call(stored,t.id)&&!deleted[t.id]){
+     missing[t.id]={name:t.name,style:t.style,price:t.price,desc:t.desc,active:true,createdAt:Date.now(),updatedAt:Date.now()};
+    }
+   });
+   if(Object.keys(missing).length){
+    await db.ref('templateCatalog').update(missing);
+    Object.assign(stored,missing);
+   }
+  }else if(!snap.exists()&&seedIfEmpty){
+   const initial={};
+   fallback.forEach(t=>{if(!deleted[t.id])initial[t.id]={name:t.name,style:t.style,price:t.price,desc:t.desc,active:true,createdAt:Date.now(),updatedAt:Date.now()}});
+   await db.ref('templateCatalog').update(initial);
+   Object.assign(stored,initial);
+  }
+  templates=Object.entries(stored).filter(([id])=>id!=='_deleted').map(([id,t])=>({...t,id,active:t.active!==false}));
+  fallback.forEach(t=>{
+   if(!deleted[t.id]&&!templates.some(x=>x.id===t.id))templates.push(t);
+  });
+ }catch(err){
+  console.warn('Katalog template Firebase belum dapat dimuat:',err);
+  templates=fallback;
+ }
 }
 async function profile(u){const r=db.ref('users/'+u.uid);const s=await r.once('value');if(!s.exists())await r.set({uid:u.uid,name:u.displayName||u.email||'Pelanggan',email:u.email||'',createdAt:Date.now()})}
 $('loginTab').onclick=()=>setMode(false);$('registerTab').onclick=()=>setMode(true);
@@ -1743,7 +1766,7 @@ async function adminRsvps(){
 async function adminTemplates(){
  const snap=await db.ref('templateCatalog').once('value');
  const data=snap.val()||{};
- const items=Object.entries(data).map(([id,t])=>({...t,id,active:t.active!==false})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'id'));
+ const items=Object.entries(data).filter(([id])=>id!=='_deleted').map(([id,t])=>({...t,id,active:t.active!==false})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'id'));
  if(snap.exists())templates=items;
  const styleOptions=[['signature','Signature / Islami'],['floral','Floral'],['romantic-art','Romantic Classic'],['classic','Classic'],['silver','Silver'],['rose','Rose'],['islamic','Islamic'],...Array.from({length:46},(_,i)=>['theme-'+String(i+1).padStart(2,'0'),'Tema '+String(i+1).padStart(2,'0')])];
  $('adminContent').innerHTML=adminHeading('Manajemen Template','Tambah, ubah harga dan informasi, aktifkan, atau nonaktifkan template untuk pelanggan.')+
@@ -1754,7 +1777,7 @@ async function adminTemplates(){
  $('addTemplateForm').onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const f=new FormData(e.target),name=String(f.get('name')||'').trim(),id=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36);const item={name,style:String(f.get('style')||'classic'),price:Math.max(0,Number(f.get('price')||0)),desc:String(f.get('desc')||'').trim(),active:true,createdAt:Date.now(),updatedAt:Date.now()};try{await db.ref('templateCatalog/'+id).set(item);toast('Template baru berhasil ditambahkan.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal menyimpan template. Periksa Firebase Rules: '+err.message)}};
  document.querySelectorAll('[data-edit-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.editTemplate,t=items.find(x=>x.id===id);if(!t)return;const name=prompt('Nama template:',t.name);if(name===null)return;const price=prompt('Harga template (angka Rupiah):',String(t.price));if(price===null)return;const desc=prompt('Deskripsi template:',t.desc||'');if(desc===null)return;const cleanName=name.trim(),n=Number(price);if(!cleanName||!Number.isFinite(n)||n<0){toast('Nama atau harga tidak valid.');return}try{await db.ref('templateCatalog/'+id).update({name:cleanName,price:n,desc:desc.trim(),updatedAt:Date.now()});toast('Template berhasil diperbarui.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal mengubah template: '+err.message)}});
  document.querySelectorAll('[data-toggle-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.toggleTemplate,t=items.find(x=>x.id===id);if(!t)return;try{await db.ref('templateCatalog/'+id).update({active:!t.active,updatedAt:Date.now()});toast(t.active?'Template dinonaktifkan.':'Template diaktifkan.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal mengubah status: '+err.message)}});
- document.querySelectorAll('[data-delete-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteTemplate,t=items.find(x=>x.id===id);if(!t||!confirm('Hapus template "'+t.name+'" dari katalog Firebase? Template tidak lagi tersedia untuk pesanan baru. Data undangan pelanggan yang sudah dibuat tidak ikut dihapus.'))return;try{await db.ref('templateCatalog/'+id).remove();toast('Template berhasil dihapus dari katalog.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal menghapus template: '+err.message)}});
+ document.querySelectorAll('[data-delete-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteTemplate,t=items.find(x=>x.id===id);if(!t||!confirm('Hapus template "'+t.name+'" dari katalog Firebase? Template tidak lagi tersedia untuk pesanan baru. Data undangan pelanggan yang sudah dibuat tidak ikut dihapus.'))return;try{const patch={};patch[id]=null;patch['_deleted/'+id]=true;await db.ref('templateCatalog').update(patch);toast('Template berhasil dihapus dari katalog.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal menghapus template: '+err.message)}});
 }
 async function adminSettings(){const q=(await db.ref('settings/public').once('value')).val()||{};$('adminContent').innerHTML=adminHeading('Pengaturan QRIS','Atur gambar QRIS yang digunakan pelanggan saat checkout.')+'<div class="grid two"><div class="card"><h3>Pengaturan QRIS</h3><form id="qrisForm"><label>URL gambar QRIS (HTTPS)</label><input class="field" name="url" type="url" placeholder="https://..." value="'+esc(q.qrisImageUrl||'')+'"><button class="btn primary">Simpan QRIS</button></form></div><div class="card"><h3>Keamanan Admin</h3><p class="muted">Hak akses admin ditentukan melalui node <code>/admins/UID</code> di Firebase Realtime Database. Jangan berikan akses admin dari form publik.</p></div></div>';$('qrisForm').onsubmit=async e=>{e.preventDefault();await db.ref('settings/public').update({qrisImageUrl:e.target.url.value.trim()});toast('QRIS tersimpan.')}}async function review(id,state){const s=await db.ref('payments/'+id).once('value'),p=s.val();if(!p)return;await db.ref('payments/'+id).update({status:state,reviewedAt:Date.now(),reviewedBy:user.uid});await db.ref('invitations/'+p.uid+'/'+p.invitationId).update({status:state==='approved'?'published':'rejected',publishedAt:state==='approved'?Date.now():null});if(state==='approved'){const inv=(await db.ref('invitations/'+p.uid+'/'+p.invitationId).once('value')).val();await db.ref('publicInvitations/'+p.invitationId).set({...inv,ownerUid:p.uid,status:'published'})}toast(state==='approved'?'Pembayaran disetujui.':'Pembayaran ditolak.');adminGo('payments')}
 async function copyLink(id){const guest=prompt('Nama tamu (kosongkan untuk link umum):','');const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+(guest&&guest.trim()?'&to='+encodeURIComponent(guest.trim()):'');try{await navigator.clipboard.writeText(url);toast('Link undangan disalin.')}catch{prompt('Salin link ini:',url)}}
