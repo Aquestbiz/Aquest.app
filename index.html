@@ -1401,7 +1401,7 @@ function bindRomantic(root){
  root.querySelectorAll('[data-copy-account]').forEach(button=>button.addEventListener('click',async()=>{const value=button.dataset.copyAccount;try{await navigator.clipboard.writeText(value);button.textContent='Tersalin ✓';}catch(e){const field=document.createElement('textarea');field.value=value;document.body.appendChild(field);field.select();document.execCommand('copy');field.remove();button.textContent='Tersalin ✓';}}));
 }
 
-function arinInvitationMarkup(d,id){const payload=encodeURIComponent(JSON.stringify(d));return '<iframe class="arin-live-frame" data-arin-frame title="Undangan pernikahan Arin style" src="/templates/arin/index.html?data='+payload+'" loading="eager" allow="autoplay"></iframe>'}
+function arinInvitationMarkup(d,id){const payload=encodeURIComponent(JSON.stringify(d));return '<iframe class="arin-live-frame" data-arin-frame title="Undangan pernikahan Arin style" src="/templates/arin/index.html?data='+payload+'&to='+encodeURIComponent(new URLSearchParams(location.search).get('to')||'')+'" loading="eager" allow="autoplay"></iframe>'}
 window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='aquest-arin-height')return;document.querySelectorAll('[data-arin-frame]').forEach(frame=>{if(frame.contentWindow===event.source)frame.style.height=Math.max(780,Number(event.data.height)||780)+'px'})});
 function invitationMarkup(d,id){
  const guest=new URLSearchParams(location.search).get('to')||'';
