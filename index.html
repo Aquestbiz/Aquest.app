@@ -2267,7 +2267,7 @@ function bindInvitationMusic(root,d){
  const start=()=>{control.style.display='inline-flex';if(audio.paused)audio.play().then(paint).catch(()=>paint());};
  root.addEventListener('click',event=>{
   const button=event.target.closest('button');
-  if(button&&button!==control&&/buka\\s+undangan/i.test(button.textContent||''))start();
+  if(button&&button!==control&&/buka\s+undangan/i.test(button.textContent||''))start();
  },true);
  control.addEventListener('click',()=>{if(audio.paused){control.style.display='inline-flex';audio.play().then(paint).catch(()=>paint());}else audio.pause();});
 }
