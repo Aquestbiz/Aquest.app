@@ -1251,6 +1251,22 @@ label{color:#42627d}
 .art-romantic-royal{background:linear-gradient(145deg,#102d50,#416184 58%,#d8c39c)!important;color:#fff!important}.art-romantic-royal .luxury-card-monogram{color:#fff!important}.art-romantic-royal .luxury-card-title{color:#fff!important}
 @media(max-width:700px){.royal-cover{min-height:100svh}.royal-flower{width:155px;height:155px}.royal-flower span{font-size:42px}.royal-flower:before,.royal-flower:after{font-size:58px}.royal-couple{grid-template-columns:1fr;gap:5px}.royal-person{padding:12px}.royal-person img{width:175px;height:175px}.royal-and{font-size:40px;line-height:1}.royal-event-grid{grid-template-columns:1fr;max-width:420px}.royal-wishes{grid-template-columns:1fr}.royal-nav{top:auto;bottom:72px;transform:none;gap:5px}.royal-nav.left{left:8px}.royal-nav.right{right:8px}.royal-nav button{width:32px;height:32px;font-size:12px}.royal-gallery img{width:220px;height:285px}.royal-title{font-size:31px}.royal-count>div{width:64px}.royal-count b{font-size:29px}}
 
+
+/* Premium photo upload control */
+.image-upload-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 16px;margin:9px 0 13px;border:1px solid #e5ddfa;border-radius:17px;background:linear-gradient(135deg,#fbfaff 0%,#f1edff 100%);box-shadow:0 7px 20px #6243b00c}
+.image-upload-copy{display:flex;align-items:center;gap:11px;flex:1 1 190px;min-width:0}
+.image-upload-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:linear-gradient(145deg,#9b83f0,#6c4bd1);color:#fff;font-size:25px;font-weight:700;box-shadow:0 6px 14px #7656d633}
+.image-upload-copy strong{display:block;color:#3c315d;font-size:13px;font-weight:800}
+.image-upload-copy small{display:block;color:#827995;font-size:11px;line-height:1.5;margin-top:3px}
+.image-upload-button{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:42px;margin:0!important;padding:10px 17px;border-radius:12px;background:linear-gradient(135deg,#8062e6,#6544ca);color:#fff!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 7px 17px #7656d633;transition:transform .18s,box-shadow .18s}
+.image-upload-button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #7656d644}
+.image-upload-button:active{transform:scale(.97)}
+.image-upload-button span{font-size:17px;line-height:1}
+.image-picker-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.image-upload-hint{flex-basis:100%;color:#928aa5;font-size:10px;margin-top:-4px}
+.image-url-label{font-size:11px;font-weight:700;color:#77718b;margin:4px 0 2px}
+.image-url-row .field{margin:6px 0 10px}
+@media(max-width:480px){.image-upload-card{gap:11px;padding:13px}.image-upload-copy{flex-basis:100%}.image-upload-button{width:100%}.image-upload-hint{text-align:center}}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1660,7 +1676,7 @@ async function uploadEditorImage(file,key,input,fileInput){
  finally{uploadButton.disabled=false;fileInput.value=''}
 }
 function editorImageField(key,label,value=''){
- return '<div class="editor-image-field"><label>'+label+'</label><label style="display:block;margin:8px 0 6px;font-size:13px">Upload foto dari galeri HP</label><input class="field image-picker" id="'+key+'File" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload="'+key+'"><div class="row" style="gap:8px;align-items:center;margin-top:12px"><input class="field" id="'+key+'" type="url" placeholder="Atau masukkan URL foto" value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
+ return '<div class="editor-image-field"><label>'+label+'</label><div class="image-upload-card"><div class="image-upload-copy"><span class="image-upload-icon" aria-hidden="true">↥</span><span><strong>Unggah foto</strong><small>Pilih gambar dari galeri HP atau perangkat Anda</small></span></div><label class="image-upload-button" for="'+key+'File"><span aria-hidden="true">＋</span> Pilih Foto</label><input class="image-picker image-picker-hidden" id="'+key+'File" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload="'+key+'"><small class="image-upload-hint">JPG, PNG, atau WEBP · Maks. 8 MB</small></div><div class="image-url-label">Atau gunakan URL foto</div><div class="row image-url-row" style="gap:8px;align-items:center"><input class="field" id="'+key+'" type="url" placeholder="https://alamat-foto.jpg" value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
 }
 function openEditor(id='',t=null,d={}){
  const selected=t||templates.find(x=>x.id===d.templateId)||templates[0];
