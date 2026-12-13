@@ -1628,8 +1628,39 @@ function templatesPage(){
  previewButtons.forEach(b=>b.onclick=()=>previewTemplate(b.dataset.templatePreview));
 }
 async function invitationsPage(){const s=await db.ref('invitations/'+user.uid).once('value'),a=Object.entries(s.val()||{});$('content').innerHTML=heading('Undangan Saya','Kelola, edit, dan bagikan undangan Anda.')+'<div class="row" style="margin-bottom:15px"><span class="muted">'+a.length+' undangan</span><button class="btn primary" id="newInvite">＋ Buat undangan</button></div>'+(a.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PASANGAN</th><th>TANGGAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>'+a.map(([id,d])=>'<tr><td>'+esc(d.groom)+' & '+esc(d.bride)+'</td><td>'+esc(d.eventDate)+'</td><td>'+status(d.status)+'</td><td><div class="actions"><button class="btn" data-preview="'+id+'">Lihat</button><button class="btn" data-edit="'+id+'">Edit</button>'+(d.status!=='published'?'<button class="btn primary" data-pay="'+id+'">Bayar</button>':'<button class="btn" data-share="'+id+'">Salin link</button>')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada undangan. Buat undangan pertama Anda.</div>');$('newInvite').onclick=()=>openEditor();$$('[data-preview]').forEach(b=>b.onclick=()=>previewInvite(b.dataset.preview));$$('[data-edit]').forEach(b=>b.onclick=()=>editInvite(b.dataset.edit));$$('[data-pay]').forEach(b=>b.onclick=()=>checkout(b.dataset.pay));$$('[data-share]').forEach(b=>b.onclick=()=>copyLink(b.dataset.share))}
+async function uploadEditorImage(file,key,input,fileInput){
+ if(!file)return;
+ const box=$('image-preview-'+key),uploadButton=fileInput;
+ const originalLabel=uploadButton.dataset.originalLabel||'Pilih foto dari galeri';
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('Pilih foto JPG, PNG, atau WEBP.');fileInput.value='';return}
+ if(file.size>8*1024*1024){toast('Ukuran foto maksimal 8 MB.');fileInput.value='';return}
+ uploadButton.disabled=true;uploadButton.dataset.originalLabel=originalLabel;box.textContent='Mengunggah foto ke ImageKit...';
+ try{
+  if(!auth.currentUser)throw new Error('Sesi login berakhir. Silakan login kembali.');
+  const idToken=await auth.currentUser.getIdToken();
+  const authResponse=await fetch('https://aquest-upload.yosepabdulm.workers.dev',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({action:'imagekit-auth'})});
+  const authData=await authResponse.json();
+  if(!authResponse.ok||!authData.token||!authData.signature)throw new Error(authData.error||'Gagal memperoleh izin upload ImageKit.');
+  const formData=new FormData();
+  formData.append('file',file);
+  formData.append('fileName',file.name.replace(/[^a-zA-Z0-9._-]/g,'-'));
+  formData.append('publicKey',authData.publicKey);
+  formData.append('token',authData.token);
+  formData.append('expire',String(authData.expire));
+  formData.append('signature',authData.signature);
+  formData.append('folder','/aquest-invitations');
+  formData.append('useUniqueFileName','true');
+  const upload=await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:formData});
+  const result=await upload.json();
+  if(!upload.ok||!result.url)throw new Error(result.message||result.help||'Upload foto ke ImageKit gagal.');
+  input.value=result.url;
+  box.innerHTML='<img src="'+esc(result.url)+'" alt="Pratinjau '+esc(key)+'" style="display:block;width:100%;max-width:260px;max-height:190px;object-fit:cover;border-radius:12px;margin:8px 0"><span class="muted">Foto berhasil diunggah. URL tersimpan otomatis pada form.</span>';
+  toast('Foto berhasil diunggah.');
+ }catch(error){box.textContent=error.message||'Upload foto gagal.';toast('Upload gagal: '+(error.message||'Terjadi gangguan.'))}
+ finally{uploadButton.disabled=false;fileInput.value=''}
+}
 function editorImageField(key,label,value=''){
- return '<div class="editor-image-field"><label>'+label+'</label><div class="row" style="gap:8px;align-items:center"><input class="field" id="'+key+'" type="url" placeholder="https://..." value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
+ return '<div class="editor-image-field"><label>'+label+'</label><div class="row" style="gap:8px;align-items:center"><input class="field" id="'+key+'" type="url" placeholder="URL foto (opsional)" value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><label style="display:block;margin-top:9px;font-size:12px">Atau pilih foto langsung dari galeri HP</label><input class="field image-picker" id="'+key+'File" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload="'+key+'"><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
 }
 function openEditor(id='',t=null,d={}){
  const selected=t||templates.find(x=>x.id===d.templateId)||templates[0];
@@ -1671,6 +1702,7 @@ function openEditor(id='',t=null,d={}){
  '<div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="editorPreview">Pratinjau</button><button class="btn primary" type="submit">'+(id?'Simpan perubahan':'Simpan data undangan')+'</button></div>'+
  '</form>';
  const form=$('editorForm');
+ form.querySelectorAll('[data-image-upload]').forEach(fileInput=>fileInput.addEventListener('change',()=>{const key=fileInput.dataset.imageUpload;uploadEditorImage(fileInput.files?.[0],key,$(key),fileInput)}));
  form.querySelectorAll('[data-image-view]').forEach(btn=>btn.onclick=()=>{
   const key=btn.dataset.imageView,url=$(key).value.trim(),box=$('image-preview-'+key);
   if(!url){box.textContent='Masukkan URL gambar terlebih dahulu.';return}
