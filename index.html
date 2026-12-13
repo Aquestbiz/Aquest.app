@@ -1272,6 +1272,28 @@ label{color:#42627d}
 .invite.generic-locked > :not(.generic-open-cover){display:none!important}.generic-open-cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:36px 22px;text-align:center;background:linear-gradient(145deg,#f7efe3,#d9c5a5);color:#55432f}.generic-open-cover .generic-open-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase}.generic-open-cover h2{font-family:Georgia,serif;font-size:clamp(30px,8vw,48px);margin:0}.generic-open-cover button{border:0;border-radius:999px;padding:13px 25px;background:#8b704b;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 5px 18px #0002}
 /* Sacramento typography is exclusive to the two Rp85.000 templates. */
 .invite.royal-blue h1,.invite.royal-blue h2,.invite.royal-blue h3,.invite.royal-blue .royal-and,.invite.royal-blue .royal-script{font-family:'Sacramento',cursive!important;font-weight:400}.invite.arin-sacramento .romantic-cover-content h1,.invite.arin-sacramento .romantic-section h2,.invite.arin-sacramento .romantic-couple h3,.invite.arin-sacramento .romantic-footer h2{font-family:'Sacramento',cursive!important;font-weight:400}
+
+/* Soft section gradients across every invitation template. */
+.invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
+ background-image:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(239,232,255,.82) 100%);
+ background-repeat:no-repeat;
+}
+.invite section:nth-of-type(2n){
+ background-image:linear-gradient(135deg,rgba(255,255,255,.94) 0%,rgba(226,239,255,.82) 100%);
+}
+.invite section:nth-of-type(3n){
+ background-image:linear-gradient(135deg,rgba(255,255,255,.94) 0%,rgba(255,235,242,.82) 100%);
+}
+.invite.classic :is(section,.invite-footer){background-image:linear-gradient(135deg,#fffdf7 0%,#f3e4bf 100%)}
+.invite.silver :is(section,.invite-footer){background-image:linear-gradient(135deg,#fff 0%,#e5eaf3 100%)}
+.invite.rose :is(section,.invite-footer){background-image:linear-gradient(135deg,#fff9fb 0%,#f5dce8 100%)}
+.invite.islamic section{background-image:linear-gradient(135deg,#fffdf4 0%,#e5efdf 100%)}
+.invite .signature-section{background-image:linear-gradient(135deg,rgba(255,253,246,.98),rgba(238,226,199,.9))}
+.invite .floral-section{background-image:linear-gradient(135deg,rgba(255,250,251,.98),rgba(246,224,235,.92))}
+.invite .romantic-section{background-image:linear-gradient(135deg,rgba(255,250,245,.98),rgba(245,226,233,.92))}
+.invite .royal-section{background-image:linear-gradient(135deg,rgba(28,43,63,.97),rgba(67,78,94,.96))}
+.invite :is(.rsvp-section,.greetings-section){background-image:linear-gradient(135deg,rgba(255,255,255,.97),rgba(231,239,255,.9))}
+@media(prefers-reduced-motion:reduce){.invite :is(section,footer){background-attachment:scroll}}
 </style>
 
 <link rel="manifest" href="./manifest.json">
