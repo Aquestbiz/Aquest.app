@@ -2088,11 +2088,11 @@ function bindInvitationMusic(root,d){
  audio.id='aquestInvitationMusic';audio.src=musicUrl;audio.loop=true;audio.preload='none';audio.setAttribute('aria-label','Musik latar undangan');
  const control=document.createElement('button');
  control.type='button';control.id='aquestMusicToggle';control.textContent='♫ Musik';control.setAttribute('aria-label','Putar atau jeda musik undangan');
- control.style.cssText='position:fixed;right:16px;bottom:18px;z-index:9999;border:1px solid #d9c58e;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#f5e7bd,#c8a65d);color:#332714;font:700 13px system-ui;box-shadow:0 5px 20px #0003;cursor:pointer';
+ control.style.cssText='display:none;position:fixed;right:16px;bottom:18px;z-index:9999;border:1px solid #d9c58e;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#f5e7bd,#c8a65d);color:#332714;font:700 13px system-ui;box-shadow:0 5px 20px #0003;cursor:pointer';
  root.append(audio,control);
  const paint=()=>{control.textContent=audio.paused?'♫ Musik':'Ⅱ Musik';control.setAttribute('aria-pressed',String(!audio.paused));};
  audio.addEventListener('play',paint);audio.addEventListener('pause',paint);audio.addEventListener('ended',paint);
- const start=()=>{if(audio.paused)audio.play().then(paint).catch(()=>{control.textContent='♫ Putar musik';});};
+ const start=()=>{control.style.display='inline-flex';if(audio.paused)audio.play().then(paint).catch(()=>{control.textContent='♫ Putar musik';});};
  root.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(button&&button!==control&&/buka\s+undangan/i.test(button.textContent||''))start();
