@@ -1797,7 +1797,7 @@ async function cleanupExpiredPayments(){
  for(const [pid,p] of Object.entries(snap.val()||{})){
   if(!p||!['awaiting_payment','expired'].includes(p.status)||!Number(p.createdAt))continue;
   const expiresAt=Number(p.createdAt)+PAYMENT_TTL_MS;
-  if(p.status==='awaiting_payment'&&expiresAt>Date.now()){nextExpiry=Math.min(nextExpiry,expiresAt);continue;}
+  if(p.status==='awaiting_payment'&&expiresAt>Date.now()){if(p.invitationId){const inviteSnap=await db.ref('invitations/'+user.uid+'/'+p.invitationId).once('value'),backupRef=db.ref('users/'+user.uid+'/invitationDrafts/'+p.invitationId),backupSnap=await backupRef.once('value'),invite=inviteSnap.val();if(invite&&invite.status==='pending_payment'&&invite.paymentId===pid&&!backupSnap.exists())await backupRef.set({...invite,createdAt:p.createdAt});}nextExpiry=Math.min(nextExpiry,expiresAt);continue;}
   const paymentRef=db.ref('payments/'+pid);
   const marked=await paymentRef.transaction(cur=>cur&&cur.status==='awaiting_payment'&&cur.createdAt===p.createdAt&&Date.now()-Number(cur.createdAt)>=PAYMENT_TTL_MS?{...cur,status:'expired',expiredAt:Date.now()}:cur);
   if(!marked.snapshot.exists()||marked.snapshot.val()?.status!=='expired')continue;
