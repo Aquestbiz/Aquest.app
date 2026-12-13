@@ -1589,43 +1589,29 @@ $('googleBtn').onclick=async()=>{
  provider.setCustomParameters({prompt:'select_account'});
  try{
   await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-   try{sessionStorage.setItem('aquest_google_redirect_pending','1')}catch(storageError){}
-   await auth.signInWithRedirect(provider);
+  // AQUEST TECH dihosting di Vercel, bukan Firebase Hosting.
+  // Gunakan popup agar tidak bergantung pada cross-site storage saat redirect kembali.
+  const result=await auth.signInWithPopup(provider);
+  if(result&&result.user){
+   $('authError').textContent='';
    return;
   }
-  const result=await auth.signInWithPopup(provider);
-  if(result&&result.user){$('authError').textContent='';return}
   $('authError').textContent='Google belum mengembalikan akun. Silakan coba kembali.';
  }catch(e){
   console.error('Google sign-in gagal:',e);
-  const code=e&&e.code?e.code+' — ':'';
-  $('authError').textContent='Login Google gagal: '+code+(e.message||'Silakan coba kembali.');
+  const messages={
+   'auth/popup-blocked':'Jendela login Google diblokir browser. Izinkan pop-up untuk aquesttech.site lalu coba lagi.',
+   'auth/popup-closed-by-user':'Jendela login Google ditutup sebelum selesai. Silakan coba kembali.',
+   'auth/cancelled-popup-request':'Proses login Google sebelumnya masih berjalan. Tunggu sebentar lalu coba lagi.',
+   'auth/unauthorized-domain':'Domain website belum diizinkan pada Firebase Authentication.',
+   'auth/operation-not-allowed':'Provider Google belum diaktifkan pada Firebase Authentication.',
+   'auth/network-request-failed':'Koneksi internet terganggu. Periksa jaringan lalu coba lagi.'
+  };
+  $('authError').textContent=messages[e&&e.code]||('Login Google gagal: '+(e&&e.code?e.code+' — ':'')+(e&&e.message?e.message:'Silakan coba kembali.'));
+ }finally{
   button.disabled=false;
  }
 };
-(async()=>{
- let redirectPending=false;
- try{redirectPending=sessionStorage.getItem('aquest_google_redirect_pending')==='1'}catch(storageError){}
- try{
-  const result=await auth.getRedirectResult();
-  if(redirectPending){
-   try{sessionStorage.removeItem('aquest_google_redirect_pending')}catch(storageError){}
-   if(result&&result.user){
-    $('authError').textContent='';
-   }else if(!auth.currentUser){
-    $('authError').textContent='Google kembali ke AQUEST, tetapi sesi akun tidak diterima Firebase. Periksa Google provider dan domain resmi pada Firebase Authentication.';
-    $('googleBtn').disabled=false;
-   }
-  }
- }catch(e){
-  console.error('Hasil login Google redirect gagal:',e);
-  try{sessionStorage.removeItem('aquest_google_redirect_pending')}catch(storageError){}
-  const code=e&&e.code?e.code+' — ':'';
-  $('authError').textContent='Login Google gagal: '+code+(e.message||'Silakan coba kembali.');
-  $('googleBtn').disabled=false;
- }
-})();
 $('logout').onclick=()=>auth.signOut();
 $('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 const customerMenu=()=>{const open=$('app').classList.contains('customer-menu-open');$('app').classList.toggle('customer-menu-open',!open);$('customerMenuToggle').setAttribute('aria-expanded',String(!open));$('customerMenuToggle').setAttribute('aria-label',open?'Buka menu navigasi':'Tutup menu navigasi');};
