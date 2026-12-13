@@ -1628,15 +1628,87 @@ function templatesPage(){
  previewButtons.forEach(b=>b.onclick=()=>previewTemplate(b.dataset.templatePreview));
 }
 async function invitationsPage(){const s=await db.ref('invitations/'+user.uid).once('value'),a=Object.entries(s.val()||{});$('content').innerHTML=heading('Undangan Saya','Kelola, edit, dan bagikan undangan Anda.')+'<div class="row" style="margin-bottom:15px"><span class="muted">'+a.length+' undangan</span><button class="btn primary" id="newInvite">＋ Buat undangan</button></div>'+(a.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PASANGAN</th><th>TANGGAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>'+a.map(([id,d])=>'<tr><td>'+esc(d.groom)+' & '+esc(d.bride)+'</td><td>'+esc(d.eventDate)+'</td><td>'+status(d.status)+'</td><td><div class="actions"><button class="btn" data-preview="'+id+'">Lihat</button><button class="btn" data-edit="'+id+'">Edit</button>'+(d.status!=='published'?'<button class="btn primary" data-pay="'+id+'">Bayar</button>':'<button class="btn" data-share="'+id+'">Salin link</button>')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada undangan. Buat undangan pertama Anda.</div>');$('newInvite').onclick=()=>openEditor();$$('[data-preview]').forEach(b=>b.onclick=()=>previewInvite(b.dataset.preview));$$('[data-edit]').forEach(b=>b.onclick=()=>editInvite(b.dataset.edit));$$('[data-pay]').forEach(b=>b.onclick=()=>checkout(b.dataset.pay));$$('[data-share]').forEach(b=>b.onclick=()=>copyLink(b.dataset.share))}
-function openEditor(id='',t=null,d={}){$('editorTitle').textContent=id?'Edit undangan':'Buat undangan';$('editor').showModal()}
-
-const imageKeys=["coverPhoto","groomPhoto","bridePhoto","gallery1","gallery2","gallery3","gallery4","gallery5"];
-const romanticFieldsMarkup='<div id="romanticFields" class="wide hide"><div class="romantic-editor-title"><h3>Jadwal Akad Nikah</h3><p class="muted">Isi jadwal akad secara terpisah.</p></div><label>Tanggal Akad</label><input class="field" id="akadDate" type="date" required><label>Waktu Akad</label><input class="field" id="akadTime" type="time" value="08:00"><label>Lokasi Akad</label><input class="field" id="akadLocation" required placeholder="Alamat lengkap akad"><label>Link Google Maps Akad (opsional)</label><input class="field" id="akadMapUrl" type="url" placeholder="https://maps.google.com"><div class="romantic-editor-title"><h3>Jadwal Resepsi</h3><p class="muted">Isi jadwal resepsi secara terpisah.</p></div><label>Tanggal Resepsi</label><input class="field" id="resepsiDate" type="date" required><label>Waktu Resepsi</label><input class="field" id="resepsiTime" type="time" value="10:00"><label>Lokasi Resepsi</label><input class="field" id="resepsiLocation" required placeholder="Alamat lengkap resepsi"><label>Link Google Maps Resepsi (opsional)</label><input class="field" id="resepsiMapUrl" type="url" placeholder="https://maps.google.com"><div class="romantic-editor-title"><h3>Wedding Gift</h3><p class="muted">Opsional. Isi rekening bank atau dompet digital yang ingin ditampilkan.</p></div><label>Nama Bank</label><input class="field" id="giftBankName" placeholder="Contoh: BCA"><label>Nomor Rekening</label><input class="field" id="giftAccountNumber" inputmode="numeric" placeholder="Nomor rekening"><label>Atas Nama Rekening</label><input class="field" id="giftAccountName" placeholder="Nama pemilik rekening"><label>Nama E-Wallet (opsional)</label><input class="field" id="giftWalletName" placeholder="Contoh: DANA"><label>Nomor E-Wallet (opsional)</label><input class="field" id="giftWalletNumber" inputmode="numeric" placeholder="Nomor e-wallet"></div>';
-
-function showImagePreview(key,url,message){const box=$('preview-'+key);if(!box)return;box.innerHTML=url?'<img src="'+esc(url)+'" alt="Pratinjau foto"><span>'+esc(message||'Foto siap digunakan')+'</span>':(message?'<span>'+esc(message)+'</span>':'');}
-async function compressImage(file){const bitmap=await createImageBitmap(file);const max=1800,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let quality=.84,data=canvas.toDataURL('image/jpeg',quality);while(data.length>2.65*1024*1024&&quality>.5){quality-=.08;data=canvas.toDataURL('image/jpeg',quality)}if(data.length>2.65*1024*1024)throw new Error('Foto terlalu besar. Pilih foto lain yang lebih kecil.');return data;}
-let activeUploads=0;
-document.querySelectorAll('.image-picker').forEach(input=>{input.addEventListener('change',async()=>{const file=input.files&&input.files[0],key=input.dataset.imageKey;if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('Pilih foto JPG, PNG, atau WebP.');input.value='';return}const hidden=$(key),submit=$('editorForm').querySelector('button[type="submit"]');activeUploads++;submit.disabled=true;showImagePreview(key,'','Mengompres dan mengunggah foto...');try{const image=await compressImage(file);const token=await auth.currentUser.getIdToken(true);const response=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({image,name:'aquest-'+key+'-'+Date.now()})});const result=await response.json();if(!response.ok)throw new Error((result.error||'Upload gagal.')+(result.firebaseCode?' ['+result.firebaseCode+']':''));hidden.value=result.url;showImagePreview(key,result.displayUrl||result.url,'Berhasil diunggah');toast('Foto berhasil diunggah.')}catch(error){showImagePreview(key,'',error.message);toast(error.message)}finally{activeUploads--;submit.disabled=activeUploads>0;input.value='';}});});
+function editorImageField(key,label,value=''){
+ return '<div class="editor-image-field"><label>'+label+'</label><div class="row" style="gap:8px;align-items:center"><input class="field" id="'+key+'" type="url" placeholder="https://..." value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
+}
+function openEditor(id='',t=null,d={}){
+ const selected=t||templates.find(x=>x.id===d.templateId)||templates[0];
+ $('editorTitle').textContent=id?'Edit undangan':'Buat undangan';
+ const templateOptions=templates.filter(x=>x.active!==false).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===(selected?.id||d.templateId)?'selected':'')+'>'+esc(x.name)+' · '+money(x.price)+'</option>').join('');
+ const akadDate=d.akadDate||d.eventDate||'',resepsiDate=d.resepsiDate||d.eventDate||'';
+ const akadTime=d.akadTime||d.eventTime||'08:00',resepsiTime=d.resepsiTime||'11:00';
+ const address=d.akadLocation||d.resepsiLocation||d.eventLocation||'';
+ const mapUrl=d.akadMapUrl||d.resepsiMapUrl||d.mapUrl||'';
+ const images=[['coverPhoto','Foto sampul'],['groomPhoto','Foto mempelai pria'],['bridePhoto','Foto mempelai wanita'],['gallery1','Foto galeri 1'],['gallery2','Foto galeri 2'],['gallery3','Foto galeri 3'],['gallery4','Foto galeri 4'],['gallery5','Foto galeri 5']];
+ $('editor').querySelector('.modalbody').innerHTML='<form id="editorForm" class="form-grid">'+
+ '<div class="wide"><label>Template undangan</label><select class="field" id="formTemplate" required>'+templateOptions+'</select></div>'+
+ '<div class="wide"><h3>Data Mempelai</h3></div>'+
+ '<div><label>Nama mempelai pria</label><input class="field" id="groom" required value="'+esc(d.groom||'')+'" placeholder="Nama lengkap mempelai pria"></div>'+
+ '<div><label>Nama mempelai wanita</label><input class="field" id="bride" required value="'+esc(d.bride||'')+'" placeholder="Nama lengkap mempelai wanita"></div>'+
+ '<div class="wide"><h3>Nama Orang Tua</h3></div>'+
+ '<div><label>Ayah mempelai pria</label><input class="field" id="groomFather" value="'+esc(d.groomFather||'')+'"></div>'+
+ '<div><label>Ibu mempelai pria</label><input class="field" id="groomMother" value="'+esc(d.groomMother||'')+'"></div>'+
+ '<div><label>Ayah mempelai wanita</label><input class="field" id="brideFather" value="'+esc(d.brideFather||'')+'"></div>'+
+ '<div><label>Ibu mempelai wanita</label><input class="field" id="brideMother" value="'+esc(d.brideMother||'')+'"></div>'+
+ '<div class="wide"><h3>Nama Tamu Undangan</h3><label>Nama tamu</label><input class="field" id="guestName" value="'+esc(d.guestName||'')+'" placeholder="Contoh: Bapak Ahmad dan keluarga"><small class="muted">Nama ini menjadi nama awal saat membuat link undangan khusus tamu. Bisa diganti saat membagikan link.</small></div>'+
+ '<div class="wide"><h3>Foto Undangan</h3><p class="muted">Masukkan URL gambar. Tekan tombol Lihat untuk memeriksa hasilnya.</p></div>'+
+ images.map(([key,label])=>'<div class="wide">'+editorImageField(key,label,d[key])+'</div>').join('')+
+ '<div class="wide"><h3>Jadwal Akad</h3></div>'+
+ '<div><label>Tanggal akad</label><input class="field" id="akadDate" type="date" required value="'+esc(akadDate)+'"></div>'+
+ '<div><label>Jam akad</label><input class="field" id="akadTime" type="time" required value="'+esc(akadTime)+'"></div>'+
+ '<div class="wide"><h3>Jadwal Resepsi</h3></div>'+
+ '<div><label>Tanggal resepsi</label><input class="field" id="resepsiDate" type="date" required value="'+esc(resepsiDate)+'"></div>'+
+ '<div><label>Jam resepsi</label><input class="field" id="resepsiTime" type="time" required value="'+esc(resepsiTime)+'"></div>'+
+ '<div class="wide"><h3>Alamat Acara</h3></div>'+
+ '<div class="wide"><label>Alamat lengkap</label><input class="field" id="eventLocation" required value="'+esc(address)+'" placeholder="Nama gedung, jalan, kecamatan, kota"></div>'+
+ '<div class="wide"><label>Link URL alamat / Google Maps</label><input class="field" id="mapUrl" type="url" value="'+esc(mapUrl)+'" placeholder="https://maps.google.com/..."></div>'+
+ '<div class="wide"><h3>Wedding Gift</h3></div>'+
+ '<div><label>Nama bank (opsional)</label><input class="field" id="giftBankName" value="'+esc(d.giftBankName||'')+'" placeholder="Contoh: BCA"></div>'+
+ '<div><label>Nomor rekening (opsional)</label><input class="field" id="giftAccountNumber" value="'+esc(d.giftAccountNumber||'')+'" placeholder="Nomor rekening"></div>'+
+ '<div><label>Atas nama rekening</label><input class="field" id="giftAccountName" value="'+esc(d.giftAccountName||'')+'" placeholder="Nama pemilik rekening"></div>'+
+ '<div><label>Nama dompet digital</label><input class="field" id="giftWalletName" value="'+esc(d.giftWalletName||'DANA')+'" placeholder="DANA"></div>'+
+ '<div><label>Nomor DANA</label><input class="field" id="giftWalletNumber" value="'+esc(d.giftWalletNumber||'')+'" placeholder="Nomor DANA"></div>'+
+ '<div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="editorPreview">Pratinjau</button><button class="btn primary" type="submit">'+(id?'Simpan perubahan':'Simpan data undangan')+'</button></div>'+
+ '</form>';
+ const form=$('editorForm');
+ form.querySelectorAll('[data-image-view]').forEach(btn=>btn.onclick=()=>{
+  const key=btn.dataset.imageView,url=$(key).value.trim(),box=$('image-preview-'+key);
+  if(!url){box.textContent='Masukkan URL gambar terlebih dahulu.';return}
+  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error('URL harus diawali http:// atau https://');}catch(e){box.textContent='URL gambar tidak valid.';return}
+  box.innerHTML='<img src="'+esc(url)+'" alt="Pratinjau '+esc(key)+'" style="display:block;width:100%;max-width:260px;max-height:190px;object-fit:cover;border-radius:12px;margin:8px 0" onerror="this.style.display=\'none\';this.nextElementSibling.textContent=\'Gambar tidak dapat dimuat. Periksa URL gambar.\'"><span class="muted">Memuat pratinjau...</span>';
+ });
+ form.querySelectorAll('input[type="url"]').forEach(input=>input.addEventListener('change',()=>{const btn=form.querySelector('[data-image-view="'+input.id+'"]');if(btn)btn.click()}));
+ $('editorPreview').onclick=()=>{
+  const data=readEditorData();
+  if(!data.groom||!data.bride||!data.templateId){toast('Isi nama kedua mempelai dan pilih template.');return}
+  $('previewBody').innerHTML=invitationMarkup(data,'editor-preview');
+  $('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),'editor-preview',false);
+ };
+ function readEditorData(){
+  const val=id=>$(id)?.value?.trim()||'';
+  const template=templates.find(x=>x.id===val('formTemplate'))||selected||templates[0];
+  return {templateId:template?.id||'',templateName:template?.name||'',price:template?.price||55000,
+   groom:val('groom'),bride:val('bride'),groomFather:val('groomFather'),groomMother:val('groomMother'),brideFather:val('brideFather'),brideMother:val('brideMother'),guestName:val('guestName'),
+   coverPhoto:val('coverPhoto'),groomPhoto:val('groomPhoto'),bridePhoto:val('bridePhoto'),gallery1:val('gallery1'),gallery2:val('gallery2'),gallery3:val('gallery3'),gallery4:val('gallery4'),gallery5:val('gallery5'),
+   akadDate:val('akadDate'),akadTime:val('akadTime'),resepsiDate:val('resepsiDate'),resepsiTime:val('resepsiTime'),
+   eventDate:val('akadDate'),eventTime:val('akadTime'),eventLocation:val('eventLocation'),akadLocation:val('eventLocation'),resepsiLocation:val('eventLocation'),
+   mapUrl:val('mapUrl'),akadMapUrl:val('mapUrl'),resepsiMapUrl:val('mapUrl'),
+   giftBankName:val('giftBankName'),giftAccountNumber:val('giftAccountNumber'),giftAccountName:val('giftAccountName'),giftWalletName:val('giftWalletName'),giftWalletNumber:val('giftWalletNumber'),
+   status:d.status||'draft',createdAt:d.createdAt||Date.now(),updatedAt:Date.now(),paymentId:d.paymentId||null};
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const saveButton=form.querySelector('button[type="submit"]');saveButton.disabled=true;saveButton.textContent='Menyimpan...';
+  try{
+   const data=readEditorData();
+   if(!data.akadDate||!data.resepsiDate||!data.akadTime||!data.resepsiTime)throw new Error('Lengkapi tanggal dan jam akad serta resepsi.');
+   if(id){await db.ref('invitations/'+user.uid+'/'+id).update(data)}
+   else{const ref=db.ref('invitations/'+user.uid).push();await ref.set(data)}
+   $('editor').close();toast('Data undangan berhasil disimpan.');await go('invitations');
+  }catch(error){toast('Gagal menyimpan: '+error.message);saveButton.disabled=false;saveButton.textContent=id?'Simpan perubahan':'Simpan data undangan'}
+ };
+ $('editor').showModal();
+}
 async function editInvite(id){const s=await db.ref('invitations/'+user.uid+'/'+id).once('value');if(s.exists()){const d=s.val(),t=templates.find(x=>x.id===d.templateId)||{id:d.templateId||'legacy',name:d.templateName||'Template sebelumnya',price:d.price||55000};openEditor(id,t,d)}}
 async function previewInvite(id){const s=await db.ref('invitations/'+user.uid+'/'+id).once('value');if(!s.exists())return;const d=s.val();$('previewBody').innerHTML=invitationMarkup(d,id);$('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),id,false)}
 const PAYMENT_TTL_MS=24*60*60*1000;
