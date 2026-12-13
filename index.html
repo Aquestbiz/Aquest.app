@@ -1334,6 +1334,21 @@ label{color:#42627d}
 .startup-spinner{width:30px;height:30px;margin:24px auto 0;border:3px solid #e8e0f6;border-top-color:#7656d6;border-radius:50%;animation:aquestStartupSpin .8s linear infinite}
 @keyframes aquestStartupSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.startup-spinner{animation:none}}
+
+/* Mobile public invitation: edge-to-edge viewport layout. */
+@media(max-width:640px){
+ #public{min-height:100svh;width:100%;padding:0;margin:0}
+ #public>.content,#publicContent{width:100%;max-width:none;margin:0;padding:0}
+ #publicContent>.invite{
+  width:100%;max-width:none;min-height:100svh;
+  margin:0;padding:clamp(22px,6vw,34px) clamp(14px,4vw,22px);
+  border-left:0;border-right:0;border-radius:0;
+  box-shadow:none;overflow-x:hidden;
+  box-sizing:border-box;
+ }
+ #publicContent>.invite :is(img,video,iframe){max-width:100%}
+ #publicContent>.invite section{scroll-margin-top:0}
+}
 </style>
 </head>
 <body>
