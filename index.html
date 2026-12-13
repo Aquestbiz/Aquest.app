@@ -1294,6 +1294,21 @@ label{color:#42627d}
 .invite .royal-section{background-image:linear-gradient(135deg,rgba(28,43,63,.97),rgba(67,78,94,.96))}
 .invite :is(.rsvp-section,.greetings-section){background-image:linear-gradient(135deg,rgba(255,255,255,.97),rgba(231,239,255,.9))}
 @media(prefers-reduced-motion:reduce){.invite :is(section,footer){background-attachment:scroll}}
+
+/* Text contrast safeguards: readable copy on every gradient surface. */
+.invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.invite-footer) :is(p,blockquote,small,label){color:#354052}
+.invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.invite-footer) :is(input,select,textarea){color:#243247;background-color:rgba(255,255,255,.94)}
+.invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.invite-footer) :is(input,select,textarea)::placeholder{color:#667085;opacity:1}
+.invite .royal-section :is(p,blockquote,small,label,.royal-copy,.royal-time){color:#f4f1e8}
+.invite .royal-section :is(input,select,textarea){color:#243247;background:#fff}
+.invite .royal-section :is(input,select,textarea)::placeholder{color:#667085;opacity:1}
+.invite .signature-section :is(p,blockquote,small,label){color:#403a2e}
+.invite .floral-section :is(p,blockquote,small,label){color:#563e4b}
+.invite .romantic-section :is(p,blockquote,small,label){color:#51404a}
+.invite.islamic section :is(p,blockquote,small,label){color:#344c3d}
+.invite.classic section :is(p,blockquote,small,label){color:#51432b}
+.invite.silver section :is(p,blockquote,small,label){color:#344054}
+.invite.rose section :is(p,blockquote,small,label){color:#633d50}
 </style>
 
 <link rel="manifest" href="./manifest.json">
