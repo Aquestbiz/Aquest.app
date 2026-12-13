@@ -1554,7 +1554,7 @@ function repairDemoImages(root){
   },{once:true});
  });
 }
-function previewTemplate(templateId){const t=templates.find(x=>x.id===templateId);if(!t)return;const sample={...sampleWeddingPhotos,templateId:t.id,groom:'Aditya',bride:'Alya',groomFather:'Bapak Ahmad',groomMother:'Ibu Siti',brideFather:'Bapak Hasan',brideMother:'Ibu Aminah',eventDate:'2030-05-01',eventTime:'10:00',eventLocation:'Gedung Pernikahan · Kota Anda',akadDate:'2030-05-01',akadTime:'08:00',akadLocation:'Masjid / lokasi akad · Kota Anda',resepsiDate:'2030-05-01',resepsiTime:'11:00',resepsiLocation:'Gedung resepsi · Kota Anda',giftBankName:'BCA',giftAccountNumber:'1234567890',giftAccountName:'Aditya & Alya',giftWalletName:'DANA',giftWalletNumber:'081234567890',story:'Dengan penuh rasa syukur, kami mengundang keluarga dan sahabat untuk merayakan hari bahagia kami.'};$('previewBody').innerHTML=invitationMarkup(sample,'template-preview');repairDemoImages($('previewBody'));$('usePreviewTemplate').textContent='Gunakan template ini · '+money(t.price);$('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),'template-preview',false);$('usePreviewTemplate').onclick=()=>{$('preview').close();openEditor('',t)}}
+function previewTemplate(templateId){const t=templates.find(x=>x.id===templateId);if(!t)return;const sample={...sampleWeddingPhotos,templateId:t.id,groom:'Aditya',bride:'Alya',groomFather:'Bapak Ahmad',groomMother:'Ibu Siti',brideFather:'Bapak Hasan',brideMother:'Ibu Aminah',eventDate:'2030-05-01',eventTime:'10:00',eventLocation:'Gedung Pernikahan · Kota Anda',akadDate:'2030-05-01',akadTime:'08:00',akadLocation:'Masjid / lokasi akad · Kota Anda',resepsiDate:'2030-05-01',resepsiTime:'11:00',resepsiLocation:'Gedung resepsi · Kota Anda',giftBankName:'BCA',giftAccountNumber:'1234567890',giftAccountName:'Aditya & Alya',giftWalletName:'DANA',giftWalletNumber:'081234567890',story:'Dengan penuh rasa syukur, kami mengundang keluarga dan sahabat untuk merayakan hari bahagia kami.'};$('previewBody').innerHTML=invitationMarkup(sample,'template-preview')+greetingsMarkup();repairDemoImages($('previewBody'));$('usePreviewTemplate').textContent='Gunakan template ini · '+money(t.price);$('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),'template-preview',false);bindDemoGreetings($('previewBody'));$('usePreviewTemplate').onclick=()=>{$('preview').close();openEditor('',t)}}
 async function loadTemplateCatalog(seedIfEmpty=false){
  const fallback=templates.map(t=>({...t,active:true}));
  try{
@@ -2126,6 +2126,23 @@ function bindGreetings(root,id){
   finally{button.disabled=false;button.textContent='Kirim Ucapan'}
  };
 }
+
+function bindDemoGreetings(root){
+ const form=root.querySelector('#greetingsForm'),list=root.querySelector('#greetingsList');
+ if(!form||!list)return;
+ const items=[{guestName:'Keluarga dan Sahabat',message:'Selamat menempuh hidup baru. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.',createdAt:Date.now()}];
+ const render=()=>{list.innerHTML=items.slice().reverse().map(item=>'<article class="greeting-item"><strong>'+esc(item.guestName)+'</strong><p>'+esc(item.message)+'</p><small class="greeting-time">Contoh ucapan demo</small></article>').join('')};
+ render();
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const guestName=String(new FormData(form).get('guestName')||'').trim();
+  const message=String(new FormData(form).get('message')||'').trim();
+  if(!guestName||guestName.length>80||!message||message.length>500){toast('Nama atau ucapan belum valid.');return}
+  items.push({guestName,message,createdAt:Date.now()});
+  form.reset();render();toast('Ucapan berhasil ditampilkan pada demo.');
+ };
+}
+
 async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id)+greetingsMarkup();bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true);bindGreetings($('publicContent'),id)}
 db.ref('settings/public/maintenance').on('value',snapshot=>{maintenanceSettings=snapshot.val()||{};applyMaintenance(maintenanceSettings)},error=>console.warn('Status maintenance:',error));
 auth.onAuthStateChanged(async u=>{
