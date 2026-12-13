@@ -1286,7 +1286,7 @@ label{color:#42627d}
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<section id="maintenanceScreen" class="maintenance-screen hide" role="status" aria-live="polite"><div class="maintenance-panel"><div class="maintenance-mark">AQUEST TECH</div><div class="maintenance-symbol">⚙</div><span class="maintenance-kicker">WEBSITE SEDANG DIPERBARUI</span><h1>Kami sedang melakukan pemeliharaan.</h1><p id="maintenanceMessage">Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.</p><div id="maintenanceEta" class="maintenance-eta"></div><div class="maintenance-foot">Terima kasih atas pengertian Anda.<br><strong>AQUEST INVITATION · AQUEST TECH</strong></div></div></section>
+<section id="maintenanceScreen" class="maintenance-screen hide" role="status" aria-live="polite"><div class="maintenance-panel"><div class="maintenance-mark">AQUEST TECH</div><div class="maintenance-symbol">⚙</div><span class="maintenance-kicker">WEBSITE SEDANG DIPERBARUI</span><h1>Kami sedang melakukan pemeliharaan.</h1><p id="maintenanceMessage">Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.</p><div id="maintenanceEta" class="maintenance-eta"></div><button id="maintenanceLogout" class="btn primary" type="button" hidden style="margin:22px auto 0;min-width:150px">Keluar / Logout</button><div class="maintenance-foot">Terima kasih atas pengertian Anda.<br><strong>AQUEST INVITATION · AQUEST TECH</strong></div></div></section>
 <section id="auth" class="auth">
 <div class="auth-layout">
 <aside class="auth-visual" aria-label="Ilustrasi pasangan pengantin AQUEST INVITATION">
@@ -1965,6 +1965,16 @@ function applyMaintenance(data){
  const screen=$('maintenanceScreen');
  if(!screen)return;
  const active=!!(data&&data.enabled);
+ const logoutButton=$('maintenanceLogout');
+ if(logoutButton){
+  logoutButton.hidden=!(!!user&&!isAdmin);
+  logoutButton.onclick=async()=>{
+   logoutButton.disabled=true;
+   logoutButton.textContent='Sedang keluar...';
+   try{await auth.signOut()}
+   catch(error){toast('Gagal logout: '+(error.message||'Silakan coba lagi.'));logoutButton.disabled=false;logoutButton.textContent='Keluar / Logout'}
+  };
+ }
  if(isAdmin||!active){screen.classList.add('hide');return}
  $('maintenanceMessage').textContent=String(data.message||'Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.');
  $('maintenanceEta').textContent=data.eta?'Perkiraan website kembali normal: '+data.eta:'';
