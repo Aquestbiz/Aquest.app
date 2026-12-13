@@ -1283,11 +1283,22 @@ label{color:#42627d}
 .maintenance-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#1685d8}.maintenance-panel h1{margin:13px 0;font:600 clamp(27px,5vw,38px) 'DM Serif Display',Georgia,serif;color:#17385d}.maintenance-panel p{color:#627b91;line-height:1.8;font-size:14px}.maintenance-eta{margin-top:18px;padding:12px;border-radius:12px;background:#f0f8ff;color:#24618a;font-size:13px;font-weight:700}.maintenance-eta:empty{display:none}.maintenance-foot{margin-top:28px;padding-top:20px;border-top:1px solid #e5eef5;color:#71869a;font-size:12px;line-height:1.9}.maintenance-foot strong{color:#1685d8;letter-spacing:1px}
 @media(max-width:480px){.maintenance-screen{padding:15px}.maintenance-panel{padding:30px 20px;border-radius:22px}}
 </style>
+<style>
+#startupScreen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#eee8ff,#f8f6ff 68%);transition:opacity .2s ease}
+#startupScreen.hide{display:none}
+.startup-card{text-align:center;width:min(340px,100%);padding:34px 24px;border:1px solid #e8e0f6;border-radius:24px;background:#ffffffed;box-shadow:0 24px 80px #49317b18}
+.startup-logo{font:700 25px Georgia,serif;letter-spacing:2px;color:#5036a0}
+.startup-caption{margin-top:8px;color:#8064dc;font:800 10px Arial,sans-serif;letter-spacing:3px}
+.startup-spinner{width:30px;height:30px;margin:24px auto 0;border:3px solid #e8e0f6;border-top-color:#7656d6;border-radius:50%;animation:aquestStartupSpin .8s linear infinite}
+@keyframes aquestStartupSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.startup-spinner{animation:none}}
+</style>
 </head>
 <body>
+<section id="startupScreen" role="status" aria-live="polite"><div class="startup-card"><div class="startup-logo">AQUEST TECH</div><div class="startup-caption">PREMIUM DIGITAL EXPERIENCE</div><div class="startup-spinner" aria-hidden="true"></div><p class="muted" style="margin:16px 0 0">Memeriksa sesi akun Anda...</p></div></section>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <section id="maintenanceScreen" class="maintenance-screen hide" role="status" aria-live="polite"><div class="maintenance-panel"><div class="maintenance-mark">AQUEST TECH</div><div class="maintenance-symbol">⚙</div><span class="maintenance-kicker">WEBSITE SEDANG DIPERBARUI</span><h1>Kami sedang melakukan pemeliharaan.</h1><p id="maintenanceMessage">Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.</p><div id="maintenanceEta" class="maintenance-eta"></div><button id="maintenanceLogout" class="btn primary" type="button" hidden style="margin:22px auto 0;min-width:150px">Keluar / Logout</button><div class="maintenance-foot">Terima kasih atas pengertian Anda.<br><strong>AQUEST INVITATION · AQUEST TECH</strong></div></div></section>
-<section id="auth" class="auth">
+<section id="auth" class="auth hide">
 <div class="auth-layout">
 <aside class="auth-visual" aria-label="Ilustrasi pasangan pengantin AQUEST INVITATION">
 <div class="auth-visual-glow"></div>
@@ -2086,11 +2097,12 @@ function bindInvitationMusic(root,d){
  },true);
  control.addEventListener('click',()=>{if(audio.paused)start();else{audio.pause();paint();}});
 }
-async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
+async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
 db.ref('settings/public/maintenance').on('value',snapshot=>{maintenanceSettings=snapshot.val()||{};applyMaintenance(maintenanceSettings)},error=>console.warn('Status maintenance:',error));
 auth.onAuthStateChanged(async u=>{
  user=u;
  if(!u){
+  $('startupScreen')?.classList.add('hide');
   isAdmin=false;
   applyMaintenance(maintenanceSettings);
   if(paymentExpiryTimer)clearTimeout(paymentExpiryTimer);
@@ -2118,6 +2130,7 @@ auth.onAuthStateChanged(async u=>{
  cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));
  if(new URLSearchParams(location.search).has('invite'))return;
  showApp();
+ $('startupScreen')?.classList.add('hide');
  armAuthenticatedBackGuard();
  if(adminCheckError)toast('Dashboard pelanggan dibuka. Hak admin belum dapat diverifikasi; periksa aturan /admins.');
 });
