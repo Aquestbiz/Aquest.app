@@ -1799,7 +1799,7 @@ async function cleanupExpiredPayments(){
   if(expiresAt<=Date.now()){
    const result=await db.ref('payments/'+pid).transaction(cur=>cur&&cur.status==='awaiting_payment'&&cur.createdAt===p.createdAt?null:cur);
    if(result.committed&&!result.snapshot.exists()){
-    await db.ref('invitations/'+user.uid+'/'+p.invitationId).transaction(cur=>cur&&cur.paymentId===pid&&cur.status==='pending_payment'?{...cur,status:'draft',paymentId:null,updatedAt:Date.now()}:cur);
+    await db.ref('invitations/'+user.uid+'/'+p.invitationId).transaction(cur=>cur&&cur.paymentId===pid&&cur.status==='pending_payment'?null:cur);
    }
   }else nextExpiry=Math.min(nextExpiry,expiresAt);
  }
