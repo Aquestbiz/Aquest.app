@@ -1276,9 +1276,17 @@ label{color:#42627d}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AQUEST INVITATION">
+<style>
+.maintenance-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:auto;padding:24px;background:radial-gradient(ellipse at 15% 5%,#dff3ff,transparent 42%),radial-gradient(ellipse at 90% 90%,#e6e2ff,transparent 40%),#f7faff;color:#183454}
+.maintenance-screen.hide{display:none!important}.maintenance-panel{width:min(620px,100%);padding:clamp(28px,6vw,58px);text-align:center;border:1px solid #d8e8f5;border-radius:28px;background:#ffffffed;box-shadow:0 28px 90px #16466b18}
+.maintenance-mark{font-size:12px;font-weight:900;letter-spacing:4px;color:#1685d8}.maintenance-symbol{display:grid;place-items:center;width:76px;height:76px;margin:28px auto 20px;border-radius:24px;background:linear-gradient(135deg,#e2f5ff,#eeeaff);color:#1685d8;font-size:36px}
+.maintenance-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#1685d8}.maintenance-panel h1{margin:13px 0;font:600 clamp(27px,5vw,38px) 'DM Serif Display',Georgia,serif;color:#17385d}.maintenance-panel p{color:#627b91;line-height:1.8;font-size:14px}.maintenance-eta{margin-top:18px;padding:12px;border-radius:12px;background:#f0f8ff;color:#24618a;font-size:13px;font-weight:700}.maintenance-eta:empty{display:none}.maintenance-foot{margin-top:28px;padding-top:20px;border-top:1px solid #e5eef5;color:#71869a;font-size:12px;line-height:1.9}.maintenance-foot strong{color:#1685d8;letter-spacing:1px}
+@media(max-width:480px){.maintenance-screen{padding:15px}.maintenance-panel{padding:30px 20px;border-radius:22px}}
+</style>
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<section id="maintenanceScreen" class="maintenance-screen hide" role="status" aria-live="polite"><div class="maintenance-panel"><div class="maintenance-mark">AQUEST TECH</div><div class="maintenance-symbol">⚙</div><span class="maintenance-kicker">WEBSITE SEDANG DIPERBARUI</span><h1>Kami sedang melakukan pemeliharaan.</h1><p id="maintenanceMessage">Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.</p><div id="maintenanceEta" class="maintenance-eta"></div><div class="maintenance-foot">Terima kasih atas pengertian Anda.<br><strong>AQUEST INVITATION · AQUEST TECH</strong></div></div></section>
 <section id="auth" class="auth">
 <div class="auth-layout">
 <aside class="auth-visual" aria-label="Ilustrasi pasangan pengantin AQUEST INVITATION">
@@ -1365,6 +1373,7 @@ label{color:#42627d}
 <button data-admin-page="rsvps"><b>✓</b> Data RSVP</button>
 <button data-admin-page="templates"><b>▧</b> Manajemen Template</button>
 <button data-admin-page="settings"><b>⚙</b> Pengaturan QRIS</button>
+<button data-admin-page="maintenance"><b>◷</b> Maintenance Website</button>
 </nav><div class="admin-sidebar-actions"><button class="btn" id="switchCustomer" type="button"><span aria-hidden="true">⌂</span> Dashboard Pelanggan</button><button class="btn admin-logout-btn" id="adminLogout" type="button"><span aria-hidden="true">↪</span> Keluar</button></div><div class="admin-side-note"><strong>AQUEST TECH</strong><span>Administrator Workspace</span></div></aside>
 <main class="admin-main"><div class="admin-content" id="adminContent"></div></main></div><footer class="admin-footer"><span><strong>AQUEST INVITATION</strong> · Administrator Workspace</span><span>© 2026 AQUEST TECH · Made with Love</span></footer></section>
 <section id="public" class="hide"><div class="content" id="publicContent"></div></section>
@@ -1638,7 +1647,7 @@ async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}current
 $('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b){adminGo(b.dataset.adminPage);closeAdminMenu()}};
 $('switchCustomer').onclick=()=>{closeAdminMenu();if(isAdmin){$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}};
 $('adminLogout').onclick=()=>{closeAdminMenu();auth.signOut()};
-async function adminGo(page){if(!isAdmin){toast('Akses admin tidak tersedia.');return}$$('[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===page));try{if(page==='overview')await adminOverview();if(page==='payments')await adminPayments();if(page==='users')await adminUsers();if(page==='invitations')await adminInvitations();if(page==='rsvps')await adminRsvps();if(page==='templates')await adminTemplates();if(page==='settings')await adminSettings()}catch(e){$('adminContent').innerHTML='<div class="card">Gagal memuat panel: '+esc(e.message)+'. Periksa aturan Firebase.</div>'}}
+async function adminGo(page){if(!isAdmin){toast('Akses admin tidak tersedia.');return}$$('[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===page));try{if(page==='overview')await adminOverview();if(page==='payments')await adminPayments();if(page==='users')await adminUsers();if(page==='invitations')await adminInvitations();if(page==='rsvps')await adminRsvps();if(page==='templates')await adminTemplates();if(page==='settings')await adminSettings();if(page==='maintenance')await adminMaintenance()}catch(e){$('adminContent').innerHTML='<div class="card">Gagal memuat panel: '+esc(e.message)+'. Periksa aturan Firebase.</div>'}}
 async function home(){const s=await db.ref('invitations/'+user.uid).once('value'),a=Object.values(s.val()||{});$('content').innerHTML=heading('Ringkasan','Selamat datang di ruang kerja undangan digital Anda.')+'<section class="hero"><h2>Hari istimewa, dibuat lebih berkesan.</h2><p class="muted">Buat undangan pernikahan digital yang elegan, bagikan tautan kepada keluarga dan sahabat, lalu kelola konfirmasi kehadiran dalam satu tempat.</p><button class="btn primary" id="createHome">＋ Buat undangan</button></section><div class="grid"><div class="card">Total undangan<div class="stat">'+a.length+'</div></div><div class="card">Sudah terbit<div class="stat">'+a.filter(x=>x.status==='published').length+'</div></div><div class="card">Menunggu proses<div class="stat">'+a.filter(x=>x.status!=='published').length+'</div></div></div><h2 style="font:600 21px Playfair Display;margin-top:30px">Mulai dari template pilihan</h2><p class="muted">Pilih desain, lengkapi informasi acara, lalu lanjutkan ke pembayaran.</p><button class="btn primary" id="browseTemplates">Lihat template</button>';$('createHome').onclick=()=>openEditor();$('browseTemplates').onclick=()=>go('templates')}
 function templatesPage(){
  const available=templates.filter(t=>t.active!==false),empty=!available.length;
@@ -1933,6 +1942,46 @@ async function adminTemplates(){
  document.querySelectorAll('[data-toggle-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.toggleTemplate,t=items.find(x=>x.id===id);if(!t)return;try{await db.ref('templateCatalog/'+id).update({active:!t.active,updatedAt:Date.now()});toast(t.active?'Template dinonaktifkan.':'Template diaktifkan.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal mengubah status: '+err.message)}});
  document.querySelectorAll('[data-delete-template]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteTemplate,t=items.find(x=>x.id===id);if(!t||!confirm('Hapus template "'+t.name+'" dari katalog Firebase? Template tidak lagi tersedia untuk pesanan baru. Data undangan pelanggan yang sudah dibuat tidak ikut dihapus.'))return;try{const patch={};patch[id]=null;patch['_deleted/'+id]=true;await db.ref('templateCatalog').update(patch);toast('Template berhasil dihapus dari katalog.');await loadTemplateCatalog(false);await adminTemplates()}catch(err){toast('Gagal menghapus template: '+err.message)}});
 }
+function applyMaintenance(data){
+ const screen=$('maintenanceScreen');
+ if(!screen)return;
+ const active=!!(data&&data.enabled);
+ if(isAdmin||!active){screen.classList.add('hide');return}
+ $('maintenanceMessage').textContent=String(data.message||'Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.');
+ $('maintenanceEta').textContent=data.eta?'Perkiraan website kembali normal: '+data.eta:'';
+ screen.classList.remove('hide');
+}
+async function adminMaintenance(){
+ const snap=await db.ref('settings/public/maintenance').once('value');
+ const m=snap.val()||{};
+ $('adminContent').innerHTML=adminHeading('Maintenance Website','Atur pemberitahuan pemeliharaan website. Perubahan akan diterapkan otomatis kepada pengunjung tanpa perlu menghubungi pelanggan satu per satu.')+
+ '<div class="grid two"><div class="card"><h3>Kontrol Maintenance</h3><form id="maintenanceForm">'+
+ '<label style="display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #dcebf5;border-radius:12px;margin:14px 0 20px"><input type="checkbox" name="enabled" '+(m.enabled?'checked':'')+' style="width:20px;height:20px;accent-color:#1685d8"><span><strong>Aktifkan mode maintenance</strong><small style="display:block;color:#71869a;margin-top:4px">Pengunjung akan melihat halaman maintenance saat fitur ini aktif.</small></span></label>'+
+ '<label for="maintenanceMessageInput">Pesan untuk pelanggan</label><textarea class="field" id="maintenanceMessageInput" name="message" rows="4" maxlength="500" placeholder="Kami sedang melakukan pembaruan layanan...">'+esc(m.message||'Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.')+'</textarea>'+
+ '<label for="maintenanceEtaInput">Perkiraan website kembali normal (opsional)</label><input class="field" id="maintenanceEtaInput" name="eta" maxlength="120" placeholder="Contoh: Hari ini pukul 22.00 WIB" value="'+esc(m.eta||'')+'">'+
+ '<div class="actions"><button class="btn primary" type="submit">Simpan Pengaturan</button><button class="btn" type="button" id="maintenanceRefresh">Muat Ulang</button></div></form></div>'+
+ '<div class="card"><h3>Status Website</h3><div id="maintenanceAdminStatus" style="font-size:20px;font-weight:800;margin:14px 0;color:'+(m.enabled?'#b45353':'#16865a')+'">'+(m.enabled?'Maintenance Aktif':'Website Normal')+'</div><p class="muted">Status dibagikan secara langsung melalui Firebase. Saat maintenance aktif, halaman pelanggan dan tautan undangan publik akan menampilkan pemberitahuan. Admin tetap dapat masuk ke dashboard untuk melakukan perbaikan dan menonaktifkan maintenance.</p><div class="actions"><button class="btn" type="button" id="maintenancePreview">Pratinjau Halaman</button></div><p class="muted" style="font-size:11px;margin-top:16px">Terakhir diperbarui: '+(m.updatedAt?new Date(m.updatedAt).toLocaleString('id-ID'):'Belum pernah')+'</p></div></div>';
+ $('maintenanceForm').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
+  button.disabled=true;button.textContent='Menyimpan...';
+  try{
+   const enabled=form.elements.enabled.checked;
+   const message=form.elements.message.value.trim();
+   const eta=form.elements.eta.value.trim();
+   await db.ref('settings/public/maintenance').update({enabled,message,eta,updatedAt:Date.now(),updatedBy:user.uid});
+   toast(enabled?'Mode maintenance berhasil diaktifkan.':'Mode maintenance berhasil dinonaktifkan.');
+   await adminMaintenance();
+  }catch(err){toast('Pengaturan gagal disimpan: '+err.message);button.disabled=false;button.textContent='Simpan Pengaturan'}
+ };
+ $('maintenanceRefresh').onclick=()=>adminMaintenance();
+ $('maintenancePreview').onclick=()=>{
+  const form=$('maintenanceForm');
+  $('maintenanceMessage').textContent=form.elements.message.value.trim()||'Kami sedang melakukan peningkatan layanan agar pengalaman Anda semakin baik. Silakan kembali beberapa saat lagi.';
+  $('maintenanceEta').textContent=form.elements.eta.value.trim()?'Perkiraan website kembali normal: '+form.elements.eta.value.trim():'';
+  $('maintenanceScreen').classList.remove('hide');
+ };
+}
 async function adminSettings(){const q=(await db.ref('settings/public').once('value')).val()||{};$('adminContent').innerHTML=adminHeading('Pengaturan QRIS','Atur gambar QRIS yang digunakan pelanggan saat checkout.')+'<div class="grid two"><div class="card"><h3>Pengaturan QRIS</h3><form id="qrisForm"><label>URL gambar QRIS (HTTPS)</label><input class="field" name="url" type="url" placeholder="https://..." value="'+esc(q.qrisImageUrl||'')+'"><button class="btn primary">Simpan QRIS</button></form></div><div class="card"><h3>Keamanan Admin</h3><p class="muted">Hak akses admin ditentukan melalui node <code>/admins/UID</code> di Firebase Realtime Database. Jangan berikan akses admin dari form publik.</p></div></div>';$('qrisForm').onsubmit=async e=>{e.preventDefault();await db.ref('settings/public').update({qrisImageUrl:e.target.url.value.trim()});toast('QRIS tersimpan.')}}async function review(id,state){const s=await db.ref('payments/'+id).once('value'),p=s.val();if(!p)return;await db.ref('payments/'+id).update({status:state,reviewedAt:Date.now(),reviewedBy:user.uid});await db.ref('invitations/'+p.uid+'/'+p.invitationId).update({status:state==='approved'?'published':'rejected',publishedAt:state==='approved'?Date.now():null});if(state==='approved'){const inv=(await db.ref('invitations/'+p.uid+'/'+p.invitationId).once('value')).val();await db.ref('publicInvitations/'+p.invitationId).set({...inv,ownerUid:p.uid,status:'published'})}toast(state==='approved'?'Pembayaran disetujui.':'Pembayaran ditolak.');adminGo('payments')}
 async function copyLink(id){const saved=await db.ref('invitations/'+user.uid+'/'+id+'/guestName').once('value');const guest=prompt('Nama tamu (kosongkan untuk link umum):',saved.val()||'');const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+(guest&&guest.trim()?'&to='+encodeURIComponent(guest.trim()):'');try{await navigator.clipboard.writeText(url);toast('Link undangan disalin.')}catch{prompt('Salin link ini:',url)}}
 function bindRsvp(root,id,isPublic=false){const form=root.querySelector('#rsvp');if(!form)return;form.onsubmit=async e=>{e.preventDefault();if(!isPublic){toast('Ini hanya pratinjau RSVP. Form aktif pada link undangan yang sudah diterbitkan.');return}const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Mengirim...';try{const f=new FormData(form),ref=db.ref('rsvps/'+id).push();await ref.set({invitationId:id,guestName:String(f.get('guestName')||'').trim(),attendance:String(f.get('attendance')||'hadir'),guests:Math.max(1,Math.min(10,Number(f.get('guests')||1))),message:String(f.get('message')||'').trim(),createdAt:Date.now()});form.innerHTML='<div class="rsvp-success" style="text-align:center;padding:18px 8px"><div style="font-size:30px">✓</div><h3>Terima kasih!</h3><p>Konfirmasi kehadiran Anda berhasil dikirim.</p></div>'}catch(error){toast('RSVP gagal dikirim: '+error.message);button.disabled=false;button.textContent='Kirim Konfirmasi'}}}
@@ -1954,6 +2003,7 @@ function bindInvitationMusic(root,d){
  control.addEventListener('click',()=>{if(audio.paused)start();else{audio.pause();paint();}});
 }
 async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
+db.ref('settings/public/maintenance').on('value',snapshot=>applyMaintenance(snapshot.val()||{}),error=>console.warn('Status maintenance:',error));
 auth.onAuthStateChanged(async u=>{
  user=u;
  if(!u){
