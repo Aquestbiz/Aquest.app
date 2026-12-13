@@ -1932,7 +1932,7 @@ function bindInvitationMusic(root,d){
  const start=()=>{if(audio.paused)audio.play().then(paint).catch(()=>{control.textContent='♫ Putar musik';});};
  root.addEventListener('click',event=>{
   const button=event.target.closest('button');
-  if(button&&button!==control&&/buka\\s+undangan/i.test(button.textContent||''))start();
+  if(button&&button!==control&&/buka\s+undangan/i.test(button.textContent||''))start();
  },true);
  control.addEventListener('click',()=>{if(audio.paused)start();else{audio.pause();paint();}});
 }
