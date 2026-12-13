@@ -1351,6 +1351,34 @@ label{color:#42627d}
 .invite.classic section :is(p,blockquote,small,label){color:#51432b}
 .invite.silver section :is(p,blockquote,small,label){color:#344054}
 .invite.rose section :is(p,blockquote,small,label){color:#633d50}
+
+/* Full-bleed opening cover: image touches all viewport edges on phones. */
+.generic-open-cover{position:relative;isolation:isolate;overflow:hidden}
+.generic-open-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.generic-open-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1112,#1118 72%,#111b);z-index:-1;pointer-events:none}
+@media(max-width:640px){
+ #publicContent>.invite:is(.signature-locked,.floral-locked,.romantic-locked,.royal-locked,.generic-locked){
+  width:100%;max-width:none;min-height:100svh;height:100svh;margin:0;
+  padding:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none;overflow:hidden;
+ }
+ #publicContent>.invite.signature.signature-locked .signature-hero,
+ #publicContent>.invite.floral.floral-locked .floral-hero,
+ #publicContent>.invite.romantic.romantic-locked .romantic-cover,
+ #publicContent>.invite.royal-blue.royal-locked .royal-cover,
+ #publicContent>.invite.generic-locked .generic-open-cover{
+  width:100%;height:100svh;min-height:100svh;max-height:none;
+  margin:0;padding:22px 16px;box-sizing:border-box;
+ }
+ #publicContent>.invite.signature.signature-locked .signature-cover-image,
+ #publicContent>.invite.floral.floral-locked .floral-cover,
+ #publicContent>.invite.romantic.romantic-locked .romantic-slides,
+ #publicContent>.invite.romantic.romantic-locked .romantic-slides img,
+ #publicContent>.invite.royal-blue.royal-locked .royal-cover{
+  width:100%;height:100%;min-height:100svh;object-fit:cover;
+ }
+}
+@media(prefers-reduced-motion:reduce){.generic-open-cover-image{animation:none!important}}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1613,7 +1641,7 @@ function invitationMarkup(d,id){
  if(d.templateId==='aquest-romantic')return romanticInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-royal-blue')return royalInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-arin-romantic')return romanticInvitationMarkup(d,id,guest);
- return '<article class="invite '+theme+' generic-locked"><div class="generic-open-cover"><div class="generic-open-kicker">The Wedding Of</div><h2>'+esc(d.groom||'Mempelai Pria')+' & '+esc(d.bride||'Mempelai Wanita')+'</h2><p>Kepada Yth.<br><b>'+(guest?esc(guest):'Bapak/Ibu/Saudara/i')+'</b></p><button type="button" class="generic-open-button">Buka Undangan ♡</button></div>'+
+ return '<article class="invite '+theme+' generic-locked"><div class="generic-open-cover">'+(d.coverPhoto?'<img class="generic-open-cover-image" src="'+esc(d.coverPhoto)+'" alt="Foto sampul undangan">':'')+'<div class="generic-open-kicker">The Wedding Of</div><h2>'+esc(d.groom||'Mempelai Pria')+' & '+esc(d.bride||'Mempelai Wanita')+'</h2><p>Kepada Yth.<br><b>'+(guest?esc(guest):'Bapak/Ibu/Saudara/i')+'</b></p><button type="button" class="generic-open-button">Buka Undangan ♡</button></div>'+
  (isIslamic?'<div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="goldline"></div>':'')+
  '<span class="invite-kicker">'+(isIslamic?'UNDANGAN PERNIKAHAN':'THE WEDDING OF')+'</span>'+
  (d.coverPhoto?'<div class="cover-photo"><img src="'+esc(d.coverPhoto)+'" alt="Foto sampul undangan"></div>':'')+
