@@ -1268,7 +1268,7 @@ label{color:#42627d}
 .image-url-label{font-size:11px;font-weight:700;color:#77718b;margin:4px 0 2px}
 .image-url-row .field{margin:6px 0 10px}
 @media(max-width:480px){.image-upload-card{gap:11px;padding:13px}.image-upload-copy{flex-basis:100%}.image-upload-button{width:100%}.image-upload-hint{text-align:center}}
-</style>
+.invite.generic-locked > :not(.generic-open-cover){display:none!important}.generic-open-cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:36px 22px;text-align:center;background:linear-gradient(145deg,#f7efe3,#d9c5a5);color:#55432f}.generic-open-cover .generic-open-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase}.generic-open-cover h2{font-family:Georgia,serif;font-size:clamp(30px,8vw,48px);margin:0}.generic-open-cover button{border:0;border-radius:999px;padding:13px 25px;background:#8b704b;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 5px 18px #0002}</style>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -1515,7 +1515,7 @@ function invitationMarkup(d,id){
  if(d.templateId==='aquest-romantic')return romanticInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-royal-blue')return royalInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-arin-romantic')return romanticInvitationMarkup(d,id,guest);
- return '<article class="invite '+theme+'">'+
+ return '<article class="invite '+theme+' generic-locked"><div class="generic-open-cover"><div class="generic-open-kicker">The Wedding Of</div><h2>'+esc(d.groom||'Mempelai Pria')+' & '+esc(d.bride||'Mempelai Wanita')+'</h2><p>Kepada Yth.<br><b>'+(guest?esc(guest):'Bapak/Ibu/Saudara/i')+'</b></p><button type="button" class="generic-open-button">Buka Undangan ♡</button></div>'+
  (isIslamic?'<div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="goldline"></div>':'')+
  '<span class="invite-kicker">'+(isIslamic?'UNDANGAN PERNIKAHAN':'THE WEDDING OF')+'</span>'+
  (d.coverPhoto?'<div class="cover-photo"><img src="'+esc(d.coverPhoto)+'" alt="Foto sampul undangan"></div>':'')+
@@ -2128,7 +2128,7 @@ function bindGreetings(root,id){
 }
 
 
-async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}let markup=invitationMarkup(d,id);const rsvpStart=markup.indexOf('class="rsvp-section"');const rsvpEnd=rsvpStart>=0?markup.indexOf('</section>',rsvpStart):-1;if(rsvpEnd>=0){const insertAt=rsvpEnd+'</section>'.length;markup=markup.slice(0,insertAt)+greetingsMarkup()+markup.slice(insertAt)}else{markup+=greetingsMarkup()}$('publicContent').innerHTML=markup;bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true);bindGreetings($('publicContent'),id);$('publicContent').addEventListener('click',event=>{if(event.target.closest('.signature-open,.floral-open,.romantic-open,.royal-open')){const greetings=$('publicContent').querySelector('.greetings-section');if(greetings){greetings.classList.remove('greetings-locked');greetings.style.display='block'}}})}
+async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}let markup=invitationMarkup(d,id);const rsvpStart=markup.indexOf('class="rsvp-section"');const rsvpEnd=rsvpStart>=0?markup.indexOf('</section>',rsvpStart):-1;if(rsvpEnd>=0){const insertAt=rsvpEnd+'</section>'.length;markup=markup.slice(0,insertAt)+greetingsMarkup()+markup.slice(insertAt)}else{markup+=greetingsMarkup()}$('publicContent').innerHTML=markup;bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true);bindGreetings($('publicContent'),id);$('publicContent').addEventListener('click',event=>{const openButton=event.target.closest('.signature-open,.floral-open,.romantic-open,.royal-open,.generic-open-button');if(openButton){const generic=openButton.closest('.generic-locked');if(generic){generic.classList.remove('generic-locked');generic.querySelector('.generic-open-cover')?.remove()}const greetings=$('publicContent').querySelector('.greetings-section');if(greetings){greetings.classList.remove('greetings-locked');greetings.style.display='block'}}})}
 db.ref('settings/public/maintenance').on('value',snapshot=>{maintenanceSettings=snapshot.val()||{};applyMaintenance(maintenanceSettings)},error=>console.warn('Status maintenance:',error));
 auth.onAuthStateChanged(async u=>{
  user=u;
