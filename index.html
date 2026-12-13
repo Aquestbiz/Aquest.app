@@ -1697,7 +1697,6 @@ function openEditor(id='',t=null,d={}){
  '<div><label>Ibu mempelai pria</label><input class="field" id="groomMother" value="'+esc(d.groomMother||'')+'"></div>'+
  '<div><label>Ayah mempelai wanita</label><input class="field" id="brideFather" value="'+esc(d.brideFather||'')+'"></div>'+
  '<div><label>Ibu mempelai wanita</label><input class="field" id="brideMother" value="'+esc(d.brideMother||'')+'"></div>'+
- '<div class="wide"><h3>Nama Tamu Undangan</h3><label>Nama tamu</label><input class="field" id="guestName" value="'+esc(d.guestName||'')+'" placeholder="Contoh: Bapak Ahmad dan keluarga"><small class="muted">Nama ini menjadi nama awal saat membuat link undangan khusus tamu. Bisa diganti saat membagikan link.</small></div>'+
  '<div class="wide"><h3>Foto Undangan</h3><p class="muted">Masukkan URL gambar. Tekan tombol Lihat untuk memeriksa hasilnya.</p></div>'+
  images.map(([key,label])=>'<div class="wide">'+editorImageField(key,label,d[key])+'</div>').join('')+
  '<div class="wide"><h3>Jadwal Akad</h3></div>'+
@@ -1736,7 +1735,7 @@ function openEditor(id='',t=null,d={}){
   const val=id=>$(id)?.value?.trim()||'';
   const template=templates.find(x=>x.id===val('formTemplate'))||selected||templates[0];
   return {templateId:template?.id||'',templateName:template?.name||'',price:template?.price||55000,
-   groom:val('groom'),bride:val('bride'),groomFather:val('groomFather'),groomMother:val('groomMother'),brideFather:val('brideFather'),brideMother:val('brideMother'),guestName:val('guestName'),
+   groom:val('groom'),bride:val('bride'),groomFather:val('groomFather'),groomMother:val('groomMother'),brideFather:val('brideFather'),brideMother:val('brideMother'),
    coverPhoto:val('coverPhoto'),groomPhoto:val('groomPhoto'),bridePhoto:val('bridePhoto'),gallery1:val('gallery1'),gallery2:val('gallery2'),gallery3:val('gallery3'),gallery4:val('gallery4'),gallery5:val('gallery5'),
    akadDate:val('akadDate'),akadTime:val('akadTime'),resepsiDate:val('resepsiDate'),resepsiTime:val('resepsiTime'),
    eventDate:val('akadDate'),eventTime:val('akadTime'),eventLocation:val('eventLocation'),akadLocation:val('eventLocation'),resepsiLocation:val('eventLocation'),
