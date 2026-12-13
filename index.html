@@ -1293,7 +1293,49 @@ label{color:#42627d}
 .invite .romantic-section{background-image:linear-gradient(135deg,#fffaf7 0%,#f0e2df 100%)}
 .invite .royal-section{background-image:linear-gradient(135deg,#1d2b3b 0%,#46515e 100%)}
 .invite :is(.rsvp-section,.greetings-section){background-image:linear-gradient(135deg,#fffefa 0%,#e9eee9 100%)}
-@media(prefers-reduced-motion:reduce){.invite :is(section,footer){background-attachment:scroll}}
+/* Smooth animated gradient movement for each invitation section.
+   Every section gets its own direction, duration and pause at the center. */
+.invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
+ background-size:220% 220%;
+ background-position:0% 50%;
+ animation:aquestGradientSlideLR 18s ease-in-out infinite;
+}
+.invite section:nth-of-type(2n){
+ animation-name:aquestGradientSlideRL;
+ animation-duration:21s;
+ animation-delay:-3s;
+}
+.invite section:nth-of-type(3n){
+ animation-name:aquestGradientSlideDiagonal;
+ animation-duration:24s;
+ animation-delay:-6s;
+}
+.invite section:nth-of-type(4n){
+ animation-duration:27s;
+ animation-delay:-9s;
+}
+.invite :is(.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
+ animation-duration:23s;
+ animation-delay:-4s;
+}
+@keyframes aquestGradientSlideLR{
+ 0%,8%{background-position:0% 50%}
+ 42%,58%{background-position:50% 50%}
+ 92%,100%{background-position:100% 50%}
+}
+@keyframes aquestGradientSlideRL{
+ 0%,8%{background-position:100% 50%}
+ 42%,58%{background-position:50% 50%}
+ 92%,100%{background-position:0% 50%}
+}
+@keyframes aquestGradientSlideDiagonal{
+ 0%,8%{background-position:0% 0%}
+ 42%,58%{background-position:50% 50%}
+ 92%,100%{background-position:100% 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .invite :is(section,footer){background-attachment:scroll;animation:none!important;background-position:50% 50%}
+}
 
 /* Text contrast safeguards: readable copy on every gradient surface. */
 .invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.invite-footer) :is(p,blockquote,small,label){color:#354052}
