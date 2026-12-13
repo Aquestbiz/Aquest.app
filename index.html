@@ -1660,7 +1660,7 @@ async function uploadEditorImage(file,key,input,fileInput){
  finally{uploadButton.disabled=false;fileInput.value=''}
 }
 function editorImageField(key,label,value=''){
- return '<div class="editor-image-field"><label>'+label+'</label><div class="row" style="gap:8px;align-items:center"><input class="field" id="'+key+'" type="url" placeholder="URL foto (opsional)" value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><label style="display:block;margin-top:9px;font-size:12px">Atau pilih foto langsung dari galeri HP</label><input class="field image-picker" id="'+key+'File" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload="'+key+'"><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
+ return '<div class="editor-image-field"><label>'+label+'</label><label style="display:block;margin:8px 0 6px;font-size:13px">Upload foto dari galeri HP</label><input class="field image-picker" id="'+key+'File" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload="'+key+'"><div class="row" style="gap:8px;align-items:center;margin-top:12px"><input class="field" id="'+key+'" type="url" placeholder="Atau masukkan URL foto" value="'+esc(value||'')+'" style="flex:1;min-width:0"><button class="btn" type="button" data-image-view="'+key+'">Lihat</button></div><div id="image-preview-'+key+'" class="muted" style="margin:7px 0 14px;min-height:18px;font-size:13px"></div></div>';
 }
 function openEditor(id='',t=null,d={}){
  const selected=t||templates.find(x=>x.id===d.templateId)||templates[0];
