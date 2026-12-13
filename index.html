@@ -1314,6 +1314,28 @@ label{color:#42627d}
 @media(max-width:760px){.tech-web-hero{min-height:430px;padding:25px 21px 58px}.tech-web-copy{max-width:100%}.tech-web-copy h2{font-size:clamp(32px,9vw,43px);letter-spacing:-1.8px}.tech-web-copy p{max-width:100%;font-size:12px}.tech-web-visual{right:0;top:auto;bottom:48px;width:42%;transform:none;opacity:.7}.tech-web-points{max-width:65%;gap:6px}.tech-web-points span{font-size:8px;padding:7px}.tech-web-bottom{left:21px;right:21px}.tech-web-services{grid-template-columns:1fr}.tech-service-card p{min-height:0}}
 @media(max-width:420px){.tech-web-hero{min-height:460px}.tech-web-visual{width:48%;bottom:54px;right:-5%}.tech-web-points{max-width:100%;position:relative;z-index:2}.tech-web-bottom{font-size:7px}.tech-web-section{align-items:start}.tech-web-index{padding-top:5px}}
 
+
+/* Website creation page always uses its dedicated dark technology theme */
+#app.website-tech-mode{background:#071522;color:#e8f4fc;--bg:#071522;--panel:#0c2032;--line:#1b3a51;--cream:#e8f4fc;--muted:#9ab2c5}
+#app.website-tech-mode .top{background:rgba(5,18,30,.96);border-bottom-color:#19364c;box-shadow:0 8px 26px #0004}
+#app.website-tech-mode .brand-lockup span{color:#75d5ff}
+#app.website-tech-mode .top .btn{background:#102b40;color:#c8eaff;border-color:#28516b;box-shadow:none}
+#app.website-tech-mode aside{background:#091a2a;border-color:#19364c}
+#app.website-tech-mode .nav button{color:#a9c0d2}
+#app.website-tech-mode .nav button.active,#app.website-tech-mode .nav button:hover{background:#12334b;color:#70d6ff;border-color:#245a79}
+#app.website-tech-mode .content{color:#e8f4fc}
+#app.website-tech-mode .heading h1,#app.website-tech-mode .content h2,#app.website-tech-mode .content h3{color:#eaf7ff}
+#app.website-tech-mode .muted{color:#9ab2c5}
+#app.website-tech-mode .card{background:linear-gradient(145deg,#10283b,#0a1b2b);border:1px solid #1b405a;box-shadow:0 12px 32px #0003;color:#e4f3fc}
+#app.website-tech-mode .pill{background:#123650;color:#8cddff}
+#app.website-tech-mode .app-footer{background:#091a2a;color:#9ab2c5;border-top-color:#19364c}
+#app.website-tech-mode .footer-bottom{border-top-color:#19364c}
+#app.website-tech-mode .customer-menu-backdrop{background:#020b14bb}
+#app.website-tech-mode .customer-sidebar-head{color:#75d5ff}
+#app.website-tech-mode #customerSidebar .nav button.active{background:#12334b;color:#70d6ff}
+@media(max-width:900px){#app.website-tech-mode aside{background:rgba(7,24,39,.98);border-bottom:1px solid #19364c}}
+@media(max-width:600px){#app.website-tech-mode .top{background:rgba(5,18,30,.97)}#app.website-tech-mode #customerSidebar{background:#091a2a;border-color:#19364c}#app.website-tech-mode #customerSidebar .nav button{color:#a9c0d2}#app.website-tech-mode #customerSidebar .nav button.active{background:#12334b;color:#70d6ff}}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1677,7 +1699,7 @@ $('nav').addEventListener('click',e=>{if(e.target.closest('[data-page]'))closeCu
 
 $$('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).close());
 function showApp(){ $('auth').classList.add('hide');$('public').classList.add('hide');$('userLabel').textContent=user.displayName||user.email;$('adminUserLabel').textContent=user.displayName||user.email;if(isAdmin){$('app').classList.add('hide');$('adminApp').classList.remove('hide');adminGo('overview')}else{$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}}
-async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}currentPage=p;$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));try{if(p==='home')await home();if(p==='templates')templatesPage();if(p==='websites')websitesPage();if(p==='invitations')await invitationsPage();if(p==='drafts')await draftsPage();if(p==='payments')await paymentsPage();if(p==='profile')profilePage()}catch(e){console.error('AQUEST navigation error:',e);$('content').innerHTML='<div class="card"><strong>Halaman belum dapat dimuat.</strong><p>Silakan muat ulang halaman. Jika masalah berlanjut, hubungi administrator.</p></div>'}}
+async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}currentPage=p;$('app').classList.toggle('website-tech-mode',p==='websites');$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));try{if(p==='home')await home();if(p==='templates')templatesPage();if(p==='websites')websitesPage();if(p==='invitations')await invitationsPage();if(p==='drafts')await draftsPage();if(p==='payments')await paymentsPage();if(p==='profile')profilePage()}catch(e){console.error('AQUEST navigation error:',e);$('content').innerHTML='<div class="card"><strong>Halaman belum dapat dimuat.</strong><p>Silakan muat ulang halaman. Jika masalah berlanjut, hubungi administrator.</p></div>'}}
 $('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b){adminGo(b.dataset.adminPage);closeAdminMenu()}};
 $('switchCustomer').onclick=()=>{closeAdminMenu();if(isAdmin){$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}};
 $('adminLogout').onclick=()=>{closeAdminMenu();auth.signOut()};
