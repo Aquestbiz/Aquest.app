@@ -1541,29 +1541,48 @@ $('authForm').onsubmit=async e=>{e.preventDefault();$('authError').textContent='
 $('googleBtn').onclick=async()=>{
  const button=$('googleBtn');
  button.disabled=true;
- $('authError').textContent='';
+ $('authError').textContent='Menghubungkan ke Google...';
  const provider=new firebase.auth.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:'select_account'});
  try{
   await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+   try{sessionStorage.setItem('aquest_google_redirect_pending','1')}catch(storageError){}
    await auth.signInWithRedirect(provider);
    return;
   }
-  await auth.signInWithPopup(provider);
+  const result=await auth.signInWithPopup(provider);
+  if(result&&result.user){$('authError').textContent='';return}
+  $('authError').textContent='Google belum mengembalikan akun. Silakan coba kembali.';
  }catch(e){
   console.error('Google sign-in gagal:',e);
-  $('authError').textContent='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
+  const code=e&&e.code?e.code+' — ':'';
+  $('authError').textContent='Login Google gagal: '+code+(e.message||'Silakan coba kembali.');
   button.disabled=false;
  }
 };
-auth.getRedirectResult().catch(e=>{
- console.error('Hasil login Google redirect gagal:',e);
- const message='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
- const error=$('authError');
- if(error)error.textContent=message;
- const button=$('googleBtn');
- if(button)button.disabled=false;
-});
+(async()=>{
+ let redirectPending=false;
+ try{redirectPending=sessionStorage.getItem('aquest_google_redirect_pending')==='1'}catch(storageError){}
+ try{
+  const result=await auth.getRedirectResult();
+  if(redirectPending){
+   try{sessionStorage.removeItem('aquest_google_redirect_pending')}catch(storageError){}
+   if(result&&result.user){
+    $('authError').textContent='';
+   }else if(!auth.currentUser){
+    $('authError').textContent='Google kembali ke AQUEST, tetapi sesi akun tidak diterima Firebase. Periksa Google provider dan domain resmi pada Firebase Authentication.';
+    $('googleBtn').disabled=false;
+   }
+  }
+ }catch(e){
+  console.error('Hasil login Google redirect gagal:',e);
+  try{sessionStorage.removeItem('aquest_google_redirect_pending')}catch(storageError){}
+  const code=e&&e.code?e.code+' — ':'';
+  $('authError').textContent='Login Google gagal: '+code+(e.message||'Silakan coba kembali.');
+  $('googleBtn').disabled=false;
+ }
+})();
 $('logout').onclick=()=>auth.signOut();
 $('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 const customerMenu=()=>{const open=$('app').classList.contains('customer-menu-open');$('app').classList.toggle('customer-menu-open',!open);$('customerMenuToggle').setAttribute('aria-expanded',String(!open));$('customerMenuToggle').setAttribute('aria-label',open?'Buka menu navigasi':'Tutup menu navigasi');};
