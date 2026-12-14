@@ -2527,11 +2527,11 @@ async function setupInvitationScrollEffects(root){
  if(!document.getElementById('aquestScrollRevealStyle')){
   const style=document.createElement('style');
   style.id='aquestScrollRevealStyle';
-  style.textContent='.invite .aquest-scroll-pending{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.invite .aquest-scroll-visible{opacity:1;transform:translateY(0)}.invite.aquest-edge-to-edge-test .aquest-scroll-pending{opacity:0;transform:translateX(-36px);transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.18,.62,.25,1)}.invite.aquest-edge-to-edge-test .aquest-scroll-visible{opacity:1;transform:translateX(0)}@media(prefers-reduced-motion:reduce){.invite .aquest-scroll-pending{opacity:1;transform:none;transition:none}}';
+  style.textContent='.invite .aquest-scroll-pending{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.invite .aquest-scroll-visible{opacity:1;transform:translateY(0)}.invite.aquest-edge-to-edge-test .aquest-scroll-pending{opacity:0;transform:translateX(-36px);transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.18,.62,.25,1)}.invite.aquest-edge-to-edge-test .aquest-scroll-visible{opacity:1;transform:translateX(0);animation:aquestGentleFloat 6.5s ease-in-out infinite;animation-delay:var(--aquest-float-delay,0s)}@keyframes aquestGentleFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}@media(prefers-reduced-motion:reduce){.invite .aquest-scroll-pending{opacity:1;transform:none;transition:none}.invite.aquest-edge-to-edge-test .aquest-scroll-visible{animation:none}}';
   document.head.appendChild(style);
  }
  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('aquest-scroll-visible'));return}
- targets.forEach((el,index)=>{el.classList.add('aquest-scroll-pending');if(slowTest)el.style.transitionDelay=Math.min(index%4,3)*90+'ms'});
+ targets.forEach((el,index)=>{el.classList.add('aquest-scroll-pending');if(slowTest){el.style.transitionDelay=Math.min(index%4,3)*90+'ms';el.style.setProperty('--aquest-float-delay',-(index%7)*.45+'s')}});
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.classList.add('aquest-scroll-visible');entry.target.classList.remove('aquest-scroll-pending');observer.unobserve(entry.target)}
