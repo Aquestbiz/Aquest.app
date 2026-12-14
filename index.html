@@ -1445,6 +1445,21 @@ html.aquest-opening-lock body{position:fixed!important;inset:0!important;width:1
  #publicContent>.invite section{scroll-margin-top:0}
 }
 \n/* ===== Paid customer invitation sharing ===== */\n.sharing-layout{align-items:start;gap:18px}.sharing-form-card h2{font:600 24px 'DM Serif Display';color:#44345f;margin:8px 0}.sharing-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#8064dc}.sharing-form-card .field{margin-bottom:16px}.sharing-submit{width:100%;min-height:50px;margin-top:8px}.sharing-preview-card{position:sticky;top:100px}.sharing-preview-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#f0ebff;color:#7050d4;font-size:23px;margin-bottom:16px}.sharing-preview-card h3{font:600 21px 'DM Serif Display';margin:8px 0 14px}.sharing-message-preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:13px;color:#514966;background:#faf9ff;border:1px solid #ece7f7;border-radius:14px;padding:16px;max-height:470px;overflow:auto}.sharing-hint{font-size:12px;line-height:1.65;color:#77718b;margin:10px 0 0}@media(max-width:640px){.sharing-layout{grid-template-columns:minmax(0,1fr)}.sharing-preview-card{position:static}.sharing-message-preview{max-height:360px}}\n</style>
+
+<style id="AQUEST_PWA_NO_COPY">
+@media (display-mode: standalone) and (max-width: 900px) {
+  html, body, body * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+}
+</style>
 </head>
 <body>
 <section id="startupScreen" role="status" aria-live="polite"><div class="startup-card"><div class="startup-logo">AQUEST TECH</div><div class="startup-caption">PREMIUM DIGITAL EXPERIENCE</div><div class="startup-spinner" aria-hidden="true"></div><p class="muted" style="margin:16px 0 0">Memeriksa sesi akun Anda...</p></div></section>
@@ -2629,6 +2644,19 @@ if ('serviceWorker' in navigator) {
  window.addEventListener('unhandledrejection', event => {
   console.error('AQUEST startup promise rejection:', event.reason);
  });
+})();
+</script>
+
+<script id="AQUEST_PWA_NO_COPY_GUARD">
+(() => {
+  const installedOnPhone = () =>
+    window.matchMedia('(display-mode: standalone)').matches &&
+    window.matchMedia('(max-width: 900px)').matches;
+  ['copy', 'cut', 'selectstart'].forEach(type => {
+    document.addEventListener(type, event => {
+      if (installedOnPhone()) event.preventDefault();
+    }, true);
+  });
 })();
 </script>
 </body></html>
