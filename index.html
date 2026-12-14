@@ -2736,12 +2736,20 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
     #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
      margin-bottom:0!important;padding-bottom:0!important;
     }
-    /* Hapus juga seluruh margin bawah pada area footer undangan Ahmad. */
-    #publicContent>.invite.aquest-edge-to-edge-test :is(footer,.aquest-brand-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer),
-    #publicContent>.invite.aquest-edge-to-edge-test :is(.signature-rsvp,.floral-rsvp,.royal-rsvp),
-    #publicContent>.invite.aquest-edge-to-edge-test :last-child{
-     margin-bottom:0!important;
-    }
+    /* Footer Ahmad: margin atas dikembalikan, margin bawah dihilangkan. */
+     #publicContent>.invite.aquest-edge-to-edge-test>:is(.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
+      margin:22px 0 0!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
+      margin:0!important;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px))!important;
+      min-height:0!important;line-height:1.5!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test :is(.rsvp-section,.romantic-rsvp,.signature-rsvp,.floral-rsvp,.royal-rsvp){
+      margin-bottom:0!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test>:last-child{margin-bottom:0!important}
+     #publicContent>.invite.aquest-edge-to-edge-test,
+     #public,#public>.content,#publicContent{margin-bottom:0!important;padding-bottom:0!important}
 `;
    document.head.appendChild(uniformStyle);
   }
