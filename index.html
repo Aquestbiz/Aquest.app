@@ -1564,7 +1564,7 @@ window.addEventListener('unhandledrejection', event => {
  console.error('AQUEST early startup rejection:', event.reason);
 });
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-app-compat.js'"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-auth-compat.js'"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-database-compat.js'"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" onload="window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['app']='loaded:gstatic'" onerror="if(!this.dataset.aquestFallback){this.dataset.aquestFallback='cdnjs';this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-app-compat.js'}else if(this.dataset.aquestFallback==='cdnjs'){this.dataset.aquestFallback='tutorialjinni';this.src='https://cdn.tutorialjinni.com/firebase/10.14.1/firebase-app-compat.js'}else{window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['app']='failed-all-cdns';}"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" onload="window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['auth']='loaded:gstatic'" onerror="if(!this.dataset.aquestFallback){this.dataset.aquestFallback='cdnjs';this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-auth-compat.js'}else if(this.dataset.aquestFallback==='cdnjs'){this.dataset.aquestFallback='tutorialjinni';this.src='https://cdn.tutorialjinni.com/firebase/10.14.1/firebase-auth-compat.js'}else{window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['auth']='failed-all-cdns';}"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" onload="window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['database']='loaded:gstatic'" onerror="if(!this.dataset.aquestFallback){this.dataset.aquestFallback='cdnjs';this.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/10.14.1-20241008140320/firebase-database-compat.js'}else if(this.dataset.aquestFallback==='cdnjs'){this.dataset.aquestFallback='tutorialjinni';this.src='https://cdn.tutorialjinni.com/firebase/10.14.1/firebase-database-compat.js'}else{window.__AQUEST_FIREBASE_SDK_STATUS__=window.__AQUEST_FIREBASE_SDK_STATUS__||{};window.__AQUEST_FIREBASE_SDK_STATUS__['database']='failed-all-cdns';}"></script>
 <script>
 'use strict';
 const firebaseConfig={apiKey:"AIzaSyA2hH--uMNLgCqNLhKCo85jRoRH7GyGVrQ",authDomain:"aquest-invit-web.firebaseapp.com",databaseURL:"https://aquest-invit-web-default-rtdb.firebaseio.com",projectId:"aquest-invit-web",storageBucket:"aquest-invit-web.firebasestorage.app",messagingSenderId:"764564332350",appId:"1:764564332350:web:2da5c11f298d729fdb566f",measurementId:"G-DV9DWF26EZ"};
@@ -2608,18 +2608,19 @@ if ('serviceWorker' in navigator) {
   const authPanel = document.getElementById('auth');
   if (authPanel && !new URLSearchParams(location.search).has('invite')) authPanel.classList.remove('hide');
   const error = document.getElementById('authError');
-  const firebaseLoaded = !!(window.firebase && Array.isArray(window.firebase.apps) && window.firebase.apps.length);
+  const firebaseLoaded = !!(window.firebase && Array.isArray(window.firebase.apps));
   const listenerRegistered = !!window.__AQUEST_AUTH_LISTENER_REGISTERED__;
   const startupError = window.__AQUEST_STARTUP_ERROR__;
+  const sdkStatus = window.__AQUEST_FIREBASE_SDK_STATUS__ || {};
   let diagnosis = !firebaseLoaded
-    ? 'Diagnostik: SDK Firebase tidak berhasil dimuat.'
+    ? 'Diagnostik: Firebase App SDK tidak tersedia. Status file: ' + JSON.stringify(sdkStatus)
     : startupError
-      ? 'Diagnostik: terjadi kesalahan JavaScript saat aplikasi dimulai: ' + String(startupError).slice(0, 180)
+      ? 'Diagnostik: kesalahan saat aplikasi dimulai: ' + String(startupError).slice(0, 180)
       : !listenerRegistered
         ? 'Diagnostik: skrip aplikasi berhenti sebelum pemeriksaan sesi dipasang.'
-        : 'Diagnostik: Firebase Auth belum mengembalikan status sesi.';
+        : 'Diagnostik: Firebase Auth belum mengembalikan status sesi. Status file: ' + JSON.stringify(sdkStatus);
   if (error) error.textContent = 'Sesi belum dapat diperiksa. ' + diagnosis + ' Silakan kirimkan tangkapan layar pesan ini kepada admin AQUEST TECH.';
-  console.error('AQUEST startup diagnostic:', {firebaseLoaded, listenerRegistered, startupError});
+  console.error('AQUEST startup diagnostic:', {firebaseLoaded, listenerRegistered, startupError, sdkStatus});
  };
  window.setTimeout(revealLogin, 15000);
  window.addEventListener('error', event => {
