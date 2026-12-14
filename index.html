@@ -211,6 +211,22 @@ img,video,iframe{max-width:100%}
 #installAppBtn{display:none;align-items:center;gap:8px;border:0;background:linear-gradient(135deg,#8062e6,#6544ca);color:#fff;box-shadow:0 7px 18px #7656d633;border-radius:12px;font-weight:800}
 #installAppBtn.visible{display:inline-flex}
 #installAppBtn svg{width:17px;height:17px;flex:0 0 auto}
+.aquest-install-login{display:none;position:relative;align-items:center;gap:11px;width:100%;margin-top:13px;padding:13px 12px;overflow:hidden;border:1px solid rgba(91,190,232,.34);border-radius:15px;background:radial-gradient(circle at 100% 0,rgba(126,99,236,.19),transparent 48%),linear-gradient(115deg,#10263a,#171b35);box-shadow:0 8px 24px rgba(0,0,0,.2);text-align:left;animation:aquestInstallEnter .55s cubic-bezier(.2,.8,.2,1) both}
+.aquest-install-login.visible{display:flex}
+.aquest-install-login:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.08) 48%,transparent 72%);transform:translateX(-120%);animation:aquestInstallShine 4.8s ease-in-out infinite}
+.aquest-install-login-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#29c6e8,#7864ed);color:#071827;box-shadow:0 5px 16px rgba(53,188,229,.2)}
+.aquest-install-login-icon svg{width:21px;height:21px}
+.aquest-install-login-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.aquest-install-login-copy strong{font-size:12px;line-height:1.3;color:#f1f8ff}
+.aquest-install-login-copy span{font-size:10px;line-height:1.45;color:#a9c4d9}
+.aquest-install-login-action{position:relative;z-index:1;display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:9px 11px;border:0;border-radius:10px;background:linear-gradient(120deg,#42d5ed,#9b85ff);color:#09182a;font-size:11px;font-weight:800;box-shadow:0 4px 14px rgba(75,196,236,.2);animation:aquestInstallPulse 2.8s ease-in-out infinite}
+.aquest-install-login-action b{font-size:17px;line-height:10px}
+.aquest-install-login-spark{position:absolute;right:10px;top:3px;color:#b9aaff;font-size:10px;opacity:.8}
+@keyframes aquestInstallEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aquestInstallShine{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+@keyframes aquestInstallPulse{0%,100%{box-shadow:0 4px 14px rgba(75,196,236,.18)}50%{box-shadow:0 5px 20px rgba(75,196,236,.42)}}
+@media(max-width:600px){.aquest-install-login{margin-top:12px;padding:12px 10px;gap:9px}.aquest-install-login-icon{width:36px;height:36px;flex-basis:36px}.aquest-install-login-copy strong{font-size:11px}.aquest-install-login-copy span{font-size:9px}.aquest-install-login-action{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.aquest-install-login,.aquest-install-login:after,.aquest-install-login-action{animation:none!important}}
 @media(max-width:420px){#installAppBtn{padding:9px 11px;font-size:12px;gap:6px}}
  .art.islamic{background:radial-gradient(circle at 50% 10%,#d8c28b,#174b39 65%,#102d24);color:#fff4d8}.invite.islamic{max-width:760px;margin:0 auto;padding:34px 22px;text-align:center;color:#294637;background:linear-gradient(180deg,#fffdf5,#f4ecd9);border:1px solid #d5bd7c;border-radius:18px;box-shadow:0 12px 38px #0002}.invite.islamic h1{font:600 clamp(27px,5vw,42px) 'Playfair Display';color:#214b38;margin:18px 0}.invite.islamic .arabic{font-size:27px;color:#9a7938;margin:8px}.invite.islamic .goldline{width:90px;height:2px;background:#b99a53;margin:20px auto}.invite.islamic .date{color:#876b34;font-weight:700}.invite.islamic .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}.invite.islamic .gallery img{width:100%;height:190px;object-fit:cover;border-radius:12px}.invite.islamic .gallery img:first-child{grid-column:1/-1;height:250px}.invite.islamic .portrait{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0}.invite.islamic .portrait img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #c6aa69}.invite.islamic a{color:#80612c}@media(max-width:480px){.invite.islamic{padding:24px 14px}.invite.islamic .gallery img{height:130px}.invite.islamic .gallery img:first-child{height:190px}}\n.upload-preview{margin:-8px 0 14px;min-height:0;color:#8064dc;font-size:12px}.upload-preview img{display:block;max-width:150px;max-height:110px;object-fit:cover;border-radius:10px;border:1px solid #e5def1;margin:5px 0}.image-picker{padding:9px}.upload-preview:empty{display:none}.islamic-countdown{margin:24px auto;padding:20px 14px;max-width:430px;border:1px solid #d8c69e;border-radius:18px;background:linear-gradient(145deg,#f8f3e7,#fffdf8);text-align:center;color:#526b52}.islamic-countdown h3{margin:0 0 14px;color:#80612c;font-family:Georgia,serif}.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.countdown-grid>div{padding:10px 4px;border-radius:12px;background:#fff;border:1px solid #e9dfca}.countdown-grid b{display:block;font-size:clamp(20px,5vw,28px);color:#526b52;font-variant-numeric:tabular-nums}.countdown-grid span{font-size:11px;color:#80612c}.islamic-music{margin:20px auto;max-width:430px;padding:14px;border-radius:14px;background:#f5f0e4;color:#80612c;text-align:center}.islamic-music span{display:block;margin-bottom:8px;font-weight:600}.islamic-music audio{width:100%;height:38px}
 .rsvp-section{max-width:470px;margin:30px auto 8px;padding:24px 20px;border:1px solid currentColor;border-radius:18px;background:rgba(255,255,255,.58);text-align:left}.rsvp-section .rsvp-ornament{text-align:center;font-size:20px;opacity:.75}.rsvp-section h2{text-align:center;font:600 25px 'DM Serif Display',Georgia,serif;margin:8px 0;color:inherit}.rsvp-section>p{text-align:center;font-size:12px;line-height:1.7}.rsvp-form{margin-top:18px}.rsvp-form label{display:block;text-align:left;font-weight:700;font-size:12px;margin-top:8px}.rsvp-form .field{width:100%;margin:6px 0 12px;text-align:left}.rsvp-form textarea{resize:vertical}.rsvp-form .btn{margin-top:5px}.rsvp-note{display:block;text-align:center;margin-top:12px;font-size:10px;opacity:.72}.rsvp-section .field{color:#29243b;background:#fff;border-color:#ddd5ed}@media(max-width:480px){.rsvp-section{padding:20px 14px;margin-top:24px}.rsvp-section h2{font-size:23px}}
@@ -1502,10 +1518,16 @@ html.aquest-opening-lock body{position:fixed!important;inset:0!important;width:1
 <p class="muted" id="authDesc">Masuk untuk mengelola undangan digital Anda.</p>
 <div class="actions"><button class="btn primary" id="loginTab">Masuk</button><button class="btn" id="registerTab">Daftar</button></div>
 <button class="btn" id="googleBtn" style="width:100%;margin-top:15px">Lanjutkan dengan Google</button>
-<form id="authForm"><div id="nameField" class="hide"><label>Nama lengkap</label><input class="field" id="name" placeholder="Nama Anda"></div><label>Email</label><input class="field" id="email" type="email" required autocomplete="email"><label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password"><button class="btn primary" id="authSubmit" style="width:100%">Masuk ke akun</button></form>
+<form id="authForm"><div id="nameField" class="hide"><label>Nama lengkap</label><input class="field" id="name" placeholder="Nama Anda"></div><label>Email</label><input class="field" id="email" type="email" required autocomplete="email"><label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password"><button class="btn primary" id="authSubmit" style="width:100%">Masuk ke akun</button>
+<div class="aquest-install-login" id="installLoginPrompt">
+ <div class="aquest-install-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div>
+ <div class="aquest-install-login-copy"><strong>Pasang AQUEST di HP Anda</strong><span>Akses undangan lebih cepat langsung dari layar utama.</span></div>
+ <button class="aquest-install-login-action" id="installAppLoginBtn" type="button" aria-label="Instal aplikasi AQUEST TECH"><span>Install</span><b aria-hidden="true">›</b></button>
+ <span class="aquest-install-login-spark" aria-hidden="true">✦</span>
+</div>
+</form>
 <p id="authError" class="muted"></p>
 <div class="auth-security-note"><span>◈</span> Akses aman untuk perjalanan cerita Anda.</div>
-<button class="btn" id="installAppLoginBtn" type="button" style="width:100%;margin-top:16px" aria-label="Instal aplikasi AQUEST TECH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install Aplikasi</span></button>
 </div>
 </div>
 <div class="auth-footer"><strong>AQUEST INVITATION</strong> · Premium Digital Wedding Invitation<br>© 2026 AQUEST INVITATION <span class="footer-made">Made with Love</span></div>
@@ -2453,9 +2475,14 @@ if ('serviceWorker' in navigator) {
 (() => {
   const installButtons = [document.getElementById('installAppBtn'), document.getElementById('installAppLoginBtn')].filter(Boolean);
   if (!installButtons.length) return;
+  const loginInstallPrompt = document.getElementById('installLoginPrompt');
   let installPrompt = null;
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const setVisible = visible => installButtons.forEach(button => button.classList.toggle('visible', visible && !isStandalone()));
+  const setVisible = visible => {
+    const show = visible && !isStandalone();
+    installButtons.forEach(button => button.classList.toggle('visible', show));
+    loginInstallPrompt?.classList.toggle('visible', show);
+  };
   if (isStandalone()) setVisible(false);
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
