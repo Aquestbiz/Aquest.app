@@ -2734,7 +2734,26 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
     /* Seluruh tulisan pada footer undangan Ahmad menggunakan warna hitam. */
       #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer),
       #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer) *{color:#000!important;}
-      /* Footer Ahmad: seluruh elemen footer tanpa margin dan padding. */
+      /* Samakan lebar dan posisi footer Ahmad dengan kartu ucapan dan doa. */
+     #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
+      box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
+      margin-left:auto!important;margin-right:auto!important;
+      text-align:center!important;
+     }
+     @media(min-width:641px){
+      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
+       width:calc(100% - clamp(48px,8vw,140px))!important;max-width:1120px!important;
+      }
+     }
+     @media(min-width:641px) and (max-width:1024px){
+      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
+       width:calc(100% - 56px)!important;max-width:900px!important;
+      }
+     }
+     @media(min-width:1025px){
+      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){max-width:860px!important}
+     }
+     /* Footer Ahmad: seluruh elemen footer tanpa margin dan padding. */
      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
       margin:0!important;padding:0!important;
      }
