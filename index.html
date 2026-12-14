@@ -1322,6 +1322,10 @@ label{color:#42627d}
  letter-spacing:.45px;
 }
 .invite .aquest-brand-footer strong{color:#8a6b3f;font-weight:700;letter-spacing:.7px}
+/* Footer disembunyikan sampai sampul undangan dibuka. */
+html.aquest-opening-lock .invite :is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
+ display:none!important;
+}
 /* Gerakan gradasi dibuat lebih terlihat dan seragam dari kiri ke kanan. */
 .invite :is(section,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
  background-size:300% 100%;
