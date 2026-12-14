@@ -2699,21 +2699,25 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
       background-image:linear-gradient(135deg,#fffdf8 0%,#f6ead4 55%,#e9d6b3 100%)!important;
       border-color:rgba(190,157,102,.48)!important;
      }
-     /* Kisah Kami: foto zig-zag dengan bingkai floral emas. */
+     /* Kisah Kami: foto zig-zag dengan ornamen bunga emas. */
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;flex:0 0 auto;width:min(76%,390px);height:clamp(190px,42vw,310px);aspect-ratio:auto;object-fit:cover;border:7px solid transparent;border-radius:26px;box-shadow:0 12px 28px rgba(75,57,34,.16);outline:1px solid rgba(190,150,65,.75);outline-offset:-3px;background:linear-gradient(#fff,#fff) padding-box, repeating-linear-gradient(135deg,#a87925 0 2px,#f5df9b 2px 4px,#c99a3d 4px 6px) border-box;position:relative}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo:nth-child(odd){align-self:flex-end}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo:nth-child(even){align-self:flex-start}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{filter:drop-shadow(0 2px 2px rgba(147,105,32,.12))}
-     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:18px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{width:82%;height:clamp(175px,58vw,250px);border-width:6px;border-radius:22px}}`;
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{position:relative;isolation:isolate;box-sizing:border-box;width:min(76%,390px);padding:9px;border:1.5px solid #c69b45;border-radius:30px;background:linear-gradient(135deg,#fff7df,#c99b43 28%,#f9e8b5 52%,#a97827 78%,#f8e8bd);box-shadow:0 10px 24px rgba(127,91,29,.18)}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{position:absolute;z-index:2;left:50%;transform:translateX(-50%);color:#b8872f;text-shadow:0 1px 0 #fff1c4,0 1px 3px rgba(90,58,12,.3);font-family:Georgia,serif;font-size:21px;line-height:1;letter-spacing:18px;white-space:pre;pointer-events:none}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{content:"✿   ❀   ✿";top:-11px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{content:"❀   ✿   ❀";bottom:-11px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(odd){align-self:flex-end}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(even){align-self:flex-start}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;width:100%;height:clamp(190px,42vw,310px);object-fit:cover;border-radius:22px}
+     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:22px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:82%;padding:7px;border-radius:25px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{font-size:18px;letter-spacing:13px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{height:clamp(175px,58vw,250px);border-radius:18px}}`;
    document.head.appendChild(uniformStyle);
   }
   const storySection=[...invitationRoot.querySelectorAll('section')].find(section=>[...section.querySelectorAll('h2')].some(h=>h.textContent.trim().toLowerCase()==='kisah kami'));
   if(storySection&&!storySection.querySelector('.aquest-story-photos')){
    const storyPhotos=document.createElement('div');storyPhotos.className='aquest-story-photos';
    [d.groomPhoto||sampleWeddingPhotos.groomPhoto,d.bridePhoto||sampleWeddingPhotos.bridePhoto,d.coverPhoto||sampleWeddingPhotos.coverPhoto].forEach((src,index)=>{
+    const frame=document.createElement('div');frame.className='aquest-story-frame';
     const img=document.createElement('img');img.className='aquest-story-photo';img.src=src;
-    img.alt=['Foto mempelai pria','Foto mempelai wanita','Foto sampul undangan'][index];img.loading='lazy';storyPhotos.appendChild(img);
+    img.alt=['Foto mempelai pria','Foto mempelai wanita','Foto sampul undangan'][index];img.loading='lazy';frame.appendChild(img);storyPhotos.appendChild(frame);
    });
    (storySection.querySelector('.signature-story,.floral-story,.romantic-story,.royal-story')||storySection).appendChild(storyPhotos);
   }
