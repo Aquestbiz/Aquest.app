@@ -2736,7 +2736,10 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
     #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
      margin-bottom:0!important;padding-bottom:0!important;
     }
-    /* Footer Ahmad: seluruh elemen footer tanpa margin dan padding. */
+    /* Seluruh tulisan pada footer undangan Ahmad menggunakan warna hitam. */
+      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer),
+      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer) *{color:#000!important;}
+      /* Footer Ahmad: seluruh elemen footer tanpa margin dan padding. */
      #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
       margin:0!important;padding:0!important;
      }
