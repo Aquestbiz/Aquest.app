@@ -2445,29 +2445,53 @@ auth.onAuthStateChanged(async u=>{
  $('auth').classList.add('hide');
  $('authError').textContent='';
  let adminCheckError=null;
- // Sinkronisasi profil dan pemeriksaan hak admin berjalan bersamaan agar layar startup lebih singkat.
- const accountChecks=await Promise.allSettled([
-  profile(u),
-  db.ref('admins/'+u.uid).once('value')
- ]);
- if(accountChecks[0].status==='rejected')console.warn('Profil pelanggan belum dapat disinkronkan:',accountChecks[0].reason);
- if(accountChecks[1].status==='fulfilled'){
-  isAdmin=accountChecks[1].value.val()===true;
+ // Jangan biarkan pembacaan profil atau katalog menahan layar startup tanpa batas.
+ profile(u).catch(e=>console.warn('Profil pelanggan belum dapat disinkronkan:',e));
+ const adminRequest=db.ref('admins/'+u.uid).once('value')
+  .then(snapshot=>({ok:true,value:snapshot.val()===true}))
+  .catch(error=>({ok:false,error}));
+ let adminResult;
+ let adminTimer;
+ try{
+  adminResult=await Promise.race([
+   adminRequest,
+   new Promise(resolve=>{adminTimer=setTimeout(()=>resolve({ok:false,timeout:true}),10000)})
+  ]);
+ }finally{
+  if(adminTimer)clearTimeout(adminTimer);
+ }
+ if(adminResult.ok){
+  isAdmin=adminResult.value;
  }else{
   isAdmin=false;
-  adminCheckError=accountChecks[1].reason;
-  console.error('Pemeriksaan hak admin gagal:',adminCheckError);
+  adminCheckError=adminResult.error||new Error('Pemeriksaan hak admin melewati batas waktu.');
+  console.warn('Pemeriksaan hak admin belum selesai:',adminCheckError);
  }
  applyMaintenance(maintenanceSettings);
  const legacyAdminNav=$('adminNav');
  if(legacyAdminNav)legacyAdminNav.classList.toggle('hide',!isAdmin);
- await loadTemplateCatalog(isAdmin);
- cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));
- if(new URLSearchParams(location.search).has('invite'))return;
+ // Tampilkan aplikasi lebih dahulu; katalog dimuat setelah layar utama terbuka.
+ if(new URLSearchParams(location.search).has('invite')){
+  $('startupScreen')?.classList.add('hide');
+  return;
+ }
  showApp();
  $('startupScreen')?.classList.add('hide');
  armAuthenticatedBackGuard();
- if(adminCheckError)toast('Dashboard pelanggan dibuka. Hak admin belum dapat diverifikasi; periksa aturan /admins.');
+ loadTemplateCatalog(isAdmin).catch(e=>console.warn('Pemuatan katalog template:',e));
+ cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));
+ if(adminCheckError){
+  toast('Aplikasi dibuka. Hak admin belum dapat diverifikasi; muat ulang saat koneksi stabil.');
+  // Jika pemeriksaan admin terlambat tetapi akhirnya berhasil, buka panel sesuai hak akun.
+  adminRequest.then(result=>{
+   if(result.ok&&result.value&&user&&user.uid===u.uid){
+    isAdmin=true;
+    if(legacyAdminNav)legacyAdminNav.classList.remove('hide');
+    showApp();
+    loadTemplateCatalog(true).catch(e=>console.warn('Pemuatan katalog template:',e));
+   }
+  });
+ }
 });
 const publicId=new URLSearchParams(location.search).get('invite');if(publicId)loadPublic(publicId).catch(e=>$('publicContent').textContent='Gagal memuat undangan: '+e.message);
 </script>
