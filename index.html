@@ -1551,6 +1551,19 @@ html.aquest-opening-lock body{position:fixed!important;inset:0!important;width:1
 <dialog id="editor" class="modal"><div class="modalhead"><div><span class="gold">INVITATION STUDIO</span><h2 id="editorTitle">Form pengisian data</h2></div><button class="btn" data-close="editor">Tutup</button></div><div class="modalbody"><div class="empty" style="padding:32px 20px;text-align:center"><h3>Formulir sedang diperbarui</h3><p class="muted">Seluruh kolom pengisian lama telah dinonaktifkan. Kami akan menyusun formulir baru dari awal. Data undangan yang sudah tersimpan tetap aman.</p></div></div></dialog>
 <dialog id="payment" class="modal"><div class="modalhead"><h2>Pembayaran QRIS</h2><button class="btn" data-close="payment">Tutup</button></div><div class="modalbody" id="paymentBody"></div></dialog>
 <dialog id="preview" class="modal"><div class="modalhead"><h2>Demo template</h2><div class="actions"><button class="btn primary" id="usePreviewTemplate">Gunakan template ini</button><button class="btn" data-close="preview">Tutup</button></div></div><div class="modalbody" id="previewBody"></div></dialog>
+<script>
+/* AQUEST_STARTUP_DIAGNOSTICS: capture failures before the application script runs. */
+window.__AQUEST_STARTUP_ERROR__ = null;
+window.addEventListener('error', event => {
+ const target = event.target;
+ window.__AQUEST_STARTUP_ERROR__ = event.message || (target && (target.src || target.href)) || 'Resource/script loading error';
+ console.error('AQUEST early startup error:', window.__AQUEST_STARTUP_ERROR__, event.filename || '');
+}, true);
+window.addEventListener('unhandledrejection', event => {
+ window.__AQUEST_STARTUP_ERROR__ = String(event.reason && (event.reason.stack || event.reason.message) || event.reason || 'Unhandled promise rejection');
+ console.error('AQUEST early startup rejection:', event.reason);
+});
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 'use strict';
@@ -2430,6 +2443,7 @@ async function setupInvitationScrollEffects(root){
 }
 async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}let markup=invitationMarkup(d,id);const rsvpStart=markup.indexOf('class="rsvp-section"');const rsvpEnd=rsvpStart>=0?markup.indexOf('</section>',rsvpStart):-1;if(rsvpEnd>=0){const insertAt=rsvpEnd+'</section>'.length;markup=markup.slice(0,insertAt)+greetingsMarkup()+markup.slice(insertAt)}else{markup+=greetingsMarkup()}$('publicContent').innerHTML=markup;const invitationRoot=$('publicContent').querySelector('.invite');if(invitationRoot){const greetingsSection=invitationRoot.querySelector('.greetings-section');const templateFooter=invitationRoot.querySelector('.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer');if(templateFooter){invitationRoot.appendChild(templateFooter)}if(greetingsSection){if(templateFooter){invitationRoot.insertBefore(greetingsSection,templateFooter)}else{invitationRoot.appendChild(greetingsSection)}}const brandFooter=document.createElement('footer');brandFooter.className='aquest-brand-footer';brandFooter.innerHTML='<small>©2026 invitation Made by <strong>AQUEST TECH</strong></small>';invitationRoot.appendChild(brandFooter)}$('publicContent').querySelectorAll('.signature-open,.floral-open,.romantic-open,.royal-open,.generic-open-button').forEach(button=>{button.innerHTML='<span class="aquest-open-button-content"><svg class="aquest-open-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-8 8H7l-3.5 2v-5.2a8 8 0 1 1 17-4.8Z"/><path d="M12.5 15.7s-3.8-2.2-3.8-4.5a2 2 0 0 1 3.8-.8 2 2 0 0 1 3.8.8c0 2.3-3.8 4.5-3.8 4.5Z" fill="currentColor" stroke="none"/></svg><span>Buka Undangan</span></span>'});if($('publicContent').querySelector('.signature-locked,.floral-locked,.romantic-locked,.royal-locked,.generic-locked'))document.documentElement.classList.add('aquest-opening-lock');setupInvitationScrollEffects($('publicContent'));bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));bindRoyal($('publicContent'));bindInvitationMusic($('publicContent'),d);startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true);bindGreetings($('publicContent'),id);$('publicContent').addEventListener('click',event=>{const openButton=event.target.closest('.signature-open,.floral-open,.romantic-open,.royal-open,.generic-open-button');if(openButton){document.documentElement.classList.remove('aquest-opening-lock');playCoupleMeetAnimation($('publicContent'),d);const generic=openButton.closest('.generic-locked');if(generic){generic.classList.remove('generic-locked');generic.querySelector('.generic-open-cover')?.remove();const nextPage=generic.querySelector('.arabic,.generic-assalamualaikum');scrollToGreeting(nextPage);}const greetings=$('publicContent').querySelector('.greetings-section');if(greetings){greetings.classList.remove('greetings-locked');greetings.style.display='block'}}})}
 db.ref('settings/public/maintenance').on('value',snapshot=>{maintenanceSettings=snapshot.val()||{};applyMaintenance(maintenanceSettings)},error=>console.warn('Status maintenance:',error));
+window.__AQUEST_AUTH_LISTENER_REGISTERED__ = true;
 auth.onAuthStateChanged(async u=>{
  user=u;
  if(!u){
@@ -2594,8 +2608,18 @@ if ('serviceWorker' in navigator) {
   const authPanel = document.getElementById('auth');
   if (authPanel && !new URLSearchParams(location.search).has('invite')) authPanel.classList.remove('hide');
   const error = document.getElementById('authError');
-  if (error) error.textContent = 'Sesi belum dapat diperiksa. Periksa koneksi internet, lalu muat ulang halaman. Jika berulang, hubungi admin AQUEST TECH.';
-  console.error('AQUEST: Firebase Auth belum menyelesaikan pemeriksaan sesi dalam 15 detik.');
+  const firebaseLoaded = !!(window.firebase && Array.isArray(window.firebase.apps) && window.firebase.apps.length);
+  const listenerRegistered = !!window.__AQUEST_AUTH_LISTENER_REGISTERED__;
+  const startupError = window.__AQUEST_STARTUP_ERROR__;
+  let diagnosis = !firebaseLoaded
+    ? 'Diagnostik: SDK Firebase tidak berhasil dimuat.'
+    : startupError
+      ? 'Diagnostik: terjadi kesalahan JavaScript saat aplikasi dimulai: ' + String(startupError).slice(0, 180)
+      : !listenerRegistered
+        ? 'Diagnostik: skrip aplikasi berhenti sebelum pemeriksaan sesi dipasang.'
+        : 'Diagnostik: Firebase Auth belum mengembalikan status sesi.';
+  if (error) error.textContent = 'Sesi belum dapat diperiksa. ' + diagnosis + ' Silakan kirimkan tangkapan layar pesan ini kepada admin AQUEST TECH.';
+  console.error('AQUEST startup diagnostic:', {firebaseLoaded, listenerRegistered, startupError});
  };
  window.setTimeout(revealLogin, 15000);
  window.addEventListener('error', event => {
