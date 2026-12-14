@@ -1820,7 +1820,7 @@ function applyTemplateConfiguration(root,d={}){
  if(!invite)return;
  const template=templates.find(t=>t.id===d.templateId);
  const config=d.templateConfig||d.config||template?.config||{};
- const features={rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true,...(config.features||{})};
+ const features={rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true,footer:true,...(config.features||{})};
  const primary=/^#[0-9a-f]{6}$/i.test(config.primaryColor||'')?config.primaryColor:'#d6b779';
  const accent=/^#[0-9a-f]{6}$/i.test(config.accentColor||'')?config.accentColor:'#f5edda';
  invite.style.setProperty('--aquest-template-primary',primary);
@@ -1829,7 +1829,7 @@ function applyTemplateConfiguration(root,d={}){
  invite.dataset.palette=config.palette||'champagne';
  invite.style.borderColor=primary;
  if(!document.getElementById('aquestTemplatePaletteStyle')){const style=document.createElement('style');style.id='aquestTemplatePaletteStyle';style.textContent='.invite .invite-footer,.invite .signature-footer,.invite .floral-footer,.invite .romantic-footer,.invite .royal-footer,.invite .signature-event,.invite .parents-info,.invite .guest-greeting{border-color:var(--aquest-template-primary)!important}.invite .btn.primary,.invite .rsvp-form .btn{background:var(--aquest-template-primary)!important;border-color:var(--aquest-template-primary)!important}.invite a{color:var(--aquest-template-primary)}.invite .gallery img,.invite .signature-gallery img{outline:1px solid var(--aquest-template-primary)}';document.head.appendChild(style)}
- const sections=[...invite.querySelectorAll('section')];
+ const footerElements=invite.querySelectorAll('footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer');\n footerElements.forEach(el=>{el.style.display=features.footer?'':'none'});\n const sections=[...invite.querySelectorAll('section')];
  const sectionByHeading=(terms)=>sections.find(section=>terms.some(term=>(section.innerText||'').toLowerCase().includes(term)));
  const hide=(el,off)=>{if(el)el.style.display=off?'none':''};
  const rsvp=invite.querySelector('#rsvp')?.closest('section')||invite.querySelector('#rsvp')?.parentElement;
@@ -2638,8 +2638,8 @@ async function adminTemplates(){
  const styleOptions=[['signature','Signature / Islami'],['floral','Floral'],['romantic-art','Romantic Classic'],['classic','Classic'],['silver','Silver'],['rose','Rose'],['islamic','Islamic'],...Array.from({length:46},(_,i)=>['theme-'+String(i+1).padStart(2,'0'),'Tema '+String(i+1).padStart(2,'0')])];
  const categories=[['classic-elegant','Classic Elegant'],['romantic','Romantic'],['floral-garden','Floral / Garden'],['minimalist','Minimalist'],['luxury','Luxury / Royal'],['islamic','Islamic'],['rustic','Rustic'],['adat-nusantara','Adat Nusantara'],['modern','Modern Contemporary']];
  const palettes=[['champagne','Champagne Gold','#d6b779','#f5edda'],['dusty-rose','Dusty Rose','#c98f98','#f5e5e8'],['sage','Sage Green','#879b7c','#e9efe5'],['terracotta','Terracotta','#b96f50','#f2e2d9'],['navy','Navy Blue','#243b5a','#e4eaf1'],['silver','Silver','#aeb7c5','#edf0f4'],['ivory','Ivory','#b9a98b','#f5f0e5'],['burgundy','Burgundy','#702d3d','#f0e2e5']];
- const featureDefs=[['rsvp','Fitur RSVP / Konfirmasi Kehadiran'],['gallery','Galeri Momen'],['story','Kisah Kami'],['gift','Wedding Gift'],['greetings','Ucapan dan Doa'],['music','Musik'],['quran','Ayat Al-Qur’an']];
- const defaults={features:{rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true},designCategory:'classic-elegant',palette:'champagne',primaryColor:'#d6b779',accentColor:'#f5edda'};
+ const featureDefs=[['rsvp','Fitur RSVP / Konfirmasi Kehadiran'],['gallery','Galeri Momen'],['story','Kisah Kami'],['gift','Wedding Gift'],['greetings','Ucapan dan Doa'],['music','Musik'],['quran','Ayat Al-Qur’an'],['footer','Footer (mengikuti desain template)']];
+ const defaults={features:{rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true,footer:true},designCategory:'classic-elegant',palette:'champagne',primaryColor:'#d6b779',accentColor:'#f5edda'};
  const formMarkup=(t={})=>{
   const cfg={...defaults,...(t.config||{}),features:{...defaults.features,...(t.config?.features||{})}};
   return '<form id="templateConfigForm" class="grid two">'+
