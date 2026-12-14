@@ -2707,14 +2707,9 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
     }
 
 
-    /* Hilangkan celah margin antara bagian RSVP dan footer undangan Ahmad. */
-    #publicContent>.invite.aquest-edge-to-edge-test .rsvp-section,
-    #publicContent>.invite.aquest-edge-to-edge-test .romantic-rsvp,
-    #publicContent>.invite.aquest-edge-to-edge-test .signature-rsvp,
-    #publicContent>.invite.aquest-edge-to-edge-test .floral-rsvp,
-    #publicContent>.invite.aquest-edge-to-edge-test .royal-rsvp{
-     margin-bottom:0!important;
-    }
+    /* Beri jarak antara kartu RSVP dan footer tanpa menambah padding footer. */
+    #publicContent>.invite.aquest-edge-to-edge-test .rsvp-section{margin-bottom:16px!important}
+    #publicContent>.invite.aquest-edge-to-edge-test :is(.romantic-rsvp,.signature-rsvp,.floral-rsvp,.royal-rsvp){margin-bottom:0!important}
     #publicContent>.invite.aquest-edge-to-edge-test>:is(footer,.romantic-footer,.signature-footer,.floral-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
      margin:0!important;
     }
@@ -2746,9 +2741,8 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
      #publicContent>.invite.aquest-edge-to-edge-test>:is(.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer) *{
       margin-top:0!important;margin-bottom:0!important;
      }
-     #publicContent>.invite.aquest-edge-to-edge-test :is(.rsvp-section,.romantic-rsvp,.signature-rsvp,.floral-rsvp,.royal-rsvp){
-      margin-bottom:0!important;
-     }
+     #publicContent>.invite.aquest-edge-to-edge-test .rsvp-section{margin-bottom:16px!important}
+     #publicContent>.invite.aquest-edge-to-edge-test :is(.romantic-rsvp,.signature-rsvp,.floral-rsvp,.royal-rsvp){margin-bottom:0!important}
      #publicContent>.invite.aquest-edge-to-edge-test>:last-child{margin-bottom:0!important}
      #publicContent>.invite.aquest-edge-to-edge-test,
      #public,#public>.content,#publicContent{margin-bottom:0!important;padding-bottom:0!important}
