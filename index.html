@@ -1556,8 +1556,8 @@ html.aquest-opening-lock body{position:fixed!important;inset:0!important;width:1
 window.__AQUEST_STARTUP_ERROR__ = null;
 window.addEventListener('error', event => {
  const target = event.target;
- window.__AQUEST_STARTUP_ERROR__ = event.message || (target && (target.src || target.href)) || 'Resource/script loading error';
- console.error('AQUEST early startup error:', window.__AQUEST_STARTUP_ERROR__, event.filename || '');
+ window.__AQUEST_STARTUP_ERROR__ = (event.message || (target && (target.src || target.href)) || 'Resource/script loading error') + (event.filename ? ' @ ' + event.filename + ':' + (event.lineno || 0) + ':' + (event.colno || 0) : '');
+ console.error('AQUEST early startup error:', window.__AQUEST_STARTUP_ERROR__, event.error && event.error.stack || '');
 }, true);
 window.addEventListener('unhandledrejection', event => {
  window.__AQUEST_STARTUP_ERROR__ = String(event.reason && (event.reason.stack || event.reason.message) || event.reason || 'Unhandled promise rejection');
