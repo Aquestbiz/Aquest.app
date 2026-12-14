@@ -1310,18 +1310,26 @@ label{color:#42627d}
 .invite .romantic-section{background-image:linear-gradient(135deg,#fffaf7 0%,#f0e2df 100%)}
 .invite .royal-section{background-image:linear-gradient(135deg,#1d2b3b 0%,#46515e 100%)}
 .invite :is(.rsvp-section,.greetings-section){background-image:linear-gradient(135deg,#fffefa 0%,#e9eee9 100%)}
-/* Footer branding AQUEST TECH pada seluruh undangan publik. */
+/* Footer universal AQUEST: elegan, konsisten, dan mengikuti warna setiap template. */
 .invite .aquest-brand-footer{
- margin:0;
- padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));
- border-top:1px solid rgba(150,130,95,.18);
- background:linear-gradient(135deg,#fffdf8,#f0e9dc);
- color:#756b5b;
- text-align:center;
- font:400 8px/1.5 Arial,sans-serif;
- letter-spacing:.45px;
+ position:relative;isolation:isolate;display:block;width:100%;box-sizing:border-box;
+ margin:0!important;padding:42px 22px calc(28px + env(safe-area-inset-bottom,0px))!important;
+ overflow:hidden;text-align:center;color:#625744;
+ background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--aquest-template-primary,#c5a46d) 16%,transparent),transparent 65%),linear-gradient(145deg,#fffdf8 0%,#f4eee3 100%)!important;
+ border:0!important;border-top:1px solid color-mix(in srgb,var(--aquest-template-primary,#c5a46d) 42%,#fff)!important;
+ font:400 11px/1.75 'Montserrat',Arial,sans-serif;letter-spacing:.35px;
+ animation:none!important;background-size:auto!important;
 }
-.invite .aquest-brand-footer strong{color:#8a6b3f;font-weight:700;letter-spacing:.7px}
+.invite .aquest-brand-footer:before,.invite .aquest-brand-footer:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--aquest-template-primary,#c5a46d) 17%,transparent);border-radius:50%;pointer-events:none}
+.invite .aquest-brand-footer:before{top:-112px;left:calc(50% - 75px)}
+.invite .aquest-brand-footer:after{bottom:-125px;right:-62px;width:190px;height:190px}
+.invite .aquest-footer-ornament{display:block;margin:0 auto 13px;color:var(--aquest-template-primary,#a98a55);font:22px/1 Georgia,serif;letter-spacing:5px}
+.invite .aquest-footer-couple{margin:0 auto 9px;color:#514632;font:400 clamp(23px,5vw,31px)/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.3px}
+.invite .aquest-footer-thanks{max-width:440px;margin:0 auto 17px;color:#766d5e;font:400 11px/1.9 'Montserrat',Arial,sans-serif}
+.invite .aquest-footer-divider{width:54px;height:1px;margin:0 auto 15px;background:var(--aquest-template-primary,#a98a55);opacity:.65}
+.invite .aquest-footer-brand{display:block;color:#8a7047;font:700 9px/1.6 'Montserrat',Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase}
+.invite .aquest-footer-caption{display:block;margin-top:4px;color:#938979;font:400 8px/1.5 'Montserrat',Arial,sans-serif;letter-spacing:1.15px;text-transform:uppercase}
+@media(max-width:480px){.invite .aquest-brand-footer{padding:34px 18px calc(23px + env(safe-area-inset-bottom,0px))!important}.invite .aquest-footer-thanks{font-size:10px}}
 /* Footer disembunyikan sampai sampul undangan dibuka. */
 html.aquest-opening-lock .invite :is(footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer){
  display:none!important;
@@ -1829,7 +1837,12 @@ function applyTemplateConfiguration(root,d={}){
  invite.dataset.palette=config.palette||'champagne';
  invite.style.borderColor=primary;
  if(!document.getElementById('aquestTemplatePaletteStyle')){const style=document.createElement('style');style.id='aquestTemplatePaletteStyle';style.textContent='.invite .invite-footer,.invite .signature-footer,.invite .floral-footer,.invite .romantic-footer,.invite .royal-footer,.invite .signature-event,.invite .parents-info,.invite .guest-greeting{border-color:var(--aquest-template-primary)!important}.invite .btn.primary,.invite .rsvp-form .btn{background:var(--aquest-template-primary)!important;border-color:var(--aquest-template-primary)!important}.invite a{color:var(--aquest-template-primary)}.invite .gallery img,.invite .signature-gallery img{outline:1px solid var(--aquest-template-primary)}';document.head.appendChild(style)}
- const footerElements=invite.querySelectorAll('footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer');\n footerElements.forEach(el=>{el.style.display=features.footer?'':'none'});\n const sections=[...invite.querySelectorAll('section')];
+ const footerElements=[...invite.querySelectorAll('footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer,.aquest-brand-footer')];
+ const footerMarkup='<footer class="aquest-brand-footer"><span class="aquest-footer-ornament" aria-hidden="true">✦　❦　✦</span><h2 class="aquest-footer-couple">'+esc(d.groom||'Mempelai Pria')+' <span>&amp;</span> '+esc(d.bride||'Mempelai Wanita')+'</h2><p class="aquest-footer-thanks">Terima kasih atas kehadiran, doa, dan kasih yang Anda berikan. Semoga kebahagiaan senantiasa menyertai kita semua.</p><div class="aquest-footer-divider"></div><strong class="aquest-footer-brand">AQUEST INVITATION</strong><small class="aquest-footer-caption">Crafted with love by AQUEST TECH</small></footer>';
+ const universalFooter=document.createElement('div');universalFooter.innerHTML=footerMarkup;
+ const finalFooter=universalFooter.firstElementChild;
+ if(footerElements.length){footerElements[0].replaceWith(finalFooter);footerElements.slice(1).forEach(el=>el.remove());}else invite.appendChild(finalFooter);
+ finalFooter.style.display=features.footer?'':'none';\n const sections=[...invite.querySelectorAll('section')];
  const sectionByHeading=(terms)=>sections.find(section=>terms.some(term=>(section.innerText||'').toLowerCase().includes(term)));
  const hide=(el,off)=>{if(el)el.style.display=off?'none':''};
  const rsvp=invite.querySelector('#rsvp')?.closest('section')||invite.querySelector('#rsvp')?.parentElement;
