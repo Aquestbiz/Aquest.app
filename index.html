@@ -2699,13 +2699,13 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
       background-image:linear-gradient(135deg,#fffdf8 0%,#f6ead4 55%,#e9d6b3 100%)!important;
       border-color:rgba(190,157,102,.48)!important;
      }
-     /* Kisah Kami: tiga foto zig-zag kanan-kiri-kanan. */
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{display:flex;flex-direction:column;gap:18px;margin:24px auto 4px;width:100%;max-width:620px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;flex:0 0 auto;width:min(68vw,300px);aspect-ratio:1/1;height:auto;object-fit:cover;border:5px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 12px 28px rgba(75,57,34,.16)}
+     /* Kisah Kami: foto zig-zag dengan bingkai floral emas. */
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;flex:0 0 auto;width:min(76%,390px);height:clamp(190px,42vw,310px);aspect-ratio:auto;object-fit:cover;border:7px solid transparent;border-radius:26px;box-shadow:0 12px 28px rgba(75,57,34,.16);outline:1px solid rgba(190,150,65,.75);outline-offset:-3px;background:linear-gradient(#fff,#fff) padding-box, repeating-linear-gradient(135deg,#a87925 0 2px,#f5df9b 2px 4px,#c99a3d 4px 6px) border-box;position:relative}
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo:nth-child(odd){align-self:flex-end}
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo:nth-child(even){align-self:flex-start}
-     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:14px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{width:min(68vw,230px);aspect-ratio:1/1;height:auto;border-width:4px;border-radius:50%}}
-     `;
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{filter:drop-shadow(0 2px 2px rgba(147,105,32,.12))}
+     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:18px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{width:82%;height:clamp(175px,58vw,250px);border-width:6px;border-radius:22px}}`;
    document.head.appendChild(uniformStyle);
   }
   const storySection=[...invitationRoot.querySelectorAll('section')].find(section=>[...section.querySelectorAll('h2')].some(h=>h.textContent.trim().toLowerCase()==='kisah kami'));
