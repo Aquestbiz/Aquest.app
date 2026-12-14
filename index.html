@@ -2700,7 +2700,9 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
       border-color:rgba(190,157,102,.48)!important;
      }
      /* Kisah Kami: foto zig-zag dengan ornamen bunga emas. */
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos:before{content:"";position:absolute;z-index:-1;top:3%;bottom:3%;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(to bottom,transparent 0%,#d8b765 9%,#a97827 50%,#e7cf91 91%,transparent 100%);box-shadow:0 0 5px rgba(184,135,47,.28)}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{z-index:1}
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{position:relative;isolation:isolate;box-sizing:border-box;width:min(76%,390px);padding:9px;border:1.5px solid #c69b45;border-radius:30px;background:linear-gradient(135deg,#fff7df,#c99b43 28%,#f9e8b5 52%,#a97827 78%,#f8e8bd);box-shadow:0 10px 24px rgba(127,91,29,.18)}
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{position:absolute;z-index:2;left:50%;transform:translateX(-50%);color:#b8872f;text-shadow:0 1px 0 #fff1c4,0 1px 3px rgba(90,58,12,.3);font-family:Georgia,serif;font-size:21px;line-height:1;letter-spacing:18px;white-space:pre;pointer-events:none}
      #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{content:"✿   ❀   ✿";top:-11px}
