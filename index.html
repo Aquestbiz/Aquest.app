@@ -2749,6 +2749,15 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
      #publicContent>.invite.aquest-edge-to-edge-test>:last-child{margin-bottom:0!important}
      #publicContent>.invite.aquest-edge-to-edge-test,
      #public,#public>.content,#publicContent{margin-bottom:0!important;padding-bottom:0!important}
+     /* Samakan warna area paling bawah dengan footer agar tidak tampak celah abu-abu menuju navigasi HP. */
+     #public,#public>.content,#publicContent,
+     #publicContent>.invite.aquest-edge-to-edge-test,
+     #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
+      background-color:#f7f1e6!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
+      background-image:linear-gradient(135deg,#fffdf8,#f0e9dc)!important;
+     }
 `;
    document.head.appendChild(uniformStyle);
   }
