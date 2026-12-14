@@ -2584,4 +2584,26 @@ if ('serviceWorker' in navigator) {
  adminButton?.addEventListener('click',()=>{adminLight=!adminLight;applyAdmin(adminLight);save('aquest-admin-theme',adminLight?'light':'dark')});
 })();
 </script>
+<script>
+/* AQUEST_SESSION_STARTUP_WATCHDOG: recover the UI if Firebase auth initialization never settles. */
+(() => {
+ const revealLogin = () => {
+  const startup = document.getElementById('startupScreen');
+  if (!startup || startup.classList.contains('hide')) return;
+  startup.classList.add('hide');
+  const authPanel = document.getElementById('auth');
+  if (authPanel && !new URLSearchParams(location.search).has('invite')) authPanel.classList.remove('hide');
+  const error = document.getElementById('authError');
+  if (error) error.textContent = 'Sesi belum dapat diperiksa. Periksa koneksi internet, lalu muat ulang halaman. Jika berulang, hubungi admin AQUEST TECH.';
+  console.error('AQUEST: Firebase Auth belum menyelesaikan pemeriksaan sesi dalam 15 detik.');
+ };
+ window.setTimeout(revealLogin, 15000);
+ window.addEventListener('error', event => {
+  console.error('AQUEST startup JavaScript error:', event.message || event.error);
+ }, true);
+ window.addEventListener('unhandledrejection', event => {
+  console.error('AQUEST startup promise rejection:', event.reason);
+ });
+})();
+</script>
 </body></html>
