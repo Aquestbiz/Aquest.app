@@ -2705,6 +2705,25 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
       margin:26px auto!important;padding:30px 28px!important;
      }
     }
+
+    /* Override aturan global #publicContent>.invite yang masih menyisakan padding bawah. */
+    #publicContent>.invite.aquest-edge-to-edge-test{
+     padding-bottom:0!important;margin-bottom:0!important;
+     min-height:0!important;height:auto!important;
+    }
+    #publicContent>.invite.aquest-edge-to-edge-test>:last-child{
+     margin-bottom:0!important;
+    }
+    #publicContent>.invite.aquest-edge-to-edge-test>.romantic-footer,
+    #publicContent>.invite.aquest-edge-to-edge-test>.signature-footer,
+    #publicContent>.invite.aquest-edge-to-edge-test>.floral-footer,
+    #publicContent>.invite.aquest-edge-to-edge-test>.royal-footer,
+    #publicContent>.invite.aquest-edge-to-edge-test>.invite-footer{
+     margin-bottom:0!important;padding-bottom:0!important;
+    }
+    #publicContent>.invite.aquest-edge-to-edge-test>.aquest-brand-footer{
+     margin-bottom:0!important;padding-bottom:0!important;
+    }
 `;
    document.head.appendChild(uniformStyle);
   }
