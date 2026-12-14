@@ -933,7 +933,6 @@ label{color:#42627d}
  #app[data-mobile-theme="light"] .customer-menu-backdrop{background:#3f34277a}
  #app[data-mobile-theme="light"] .mobile-theme-toggle{background:#fff8e9;color:#8a642e;border-color:#e8d6b5}
  #app[data-mobile-theme="light"] .mobile-theme-toggle .theme-sun{display:none}
- #app[data-mobile-theme="light"] .mobile-theme-toggle::before{content:"☾";font-size:16px;line-height:1}
 }
 
 
@@ -1168,7 +1167,8 @@ label{color:#42627d}
 
 /* ===== Daylight theme controls: customer and administrator ===== */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 13px;border-radius:999px;white-space:nowrap;font-size:12px;font-weight:800}
-.theme-toggle-icon{font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle-icon{width:20px;height:20px;flex:0 0 20px;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle-icon svg{display:block;width:18px;height:18px;flex:0 0 18px}
 #app .mobile-theme-toggle{display:inline-flex}
 @media(max-width:600px){#app .mobile-theme-toggle{min-height:38px;padding:8px 10px;font-size:11px}}
 #adminApp[data-theme="light"]{background:linear-gradient(145deg,#fbf8f0,#f2eadb 58%,#fffdf8);color:#40372c}
@@ -2654,7 +2654,9 @@ if ('serviceWorker' in navigator) {
  const adminButton=document.getElementById('adminThemeToggle');
  const readSaved=key=>{try{return localStorage.getItem(key)}catch{return null}};
  const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
- const icon=light=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg>';
+ const icon=light=>light
+  ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+  : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg>';
  const label=light=>'Tema '+(light?'gelap':'terang');
  const paint=(button,light)=>{
   if(!button)return;
