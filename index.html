@@ -2591,6 +2591,27 @@ async function setupInvitationScrollEffects(root){
 }
 async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);const invitationRoot=$('publicContent').querySelector('.invite');if(invitationRoot){if(id==='-P8jgNLuEWvPNmirZ6pI'){
   invitationRoot.classList.add('aquest-edge-to-edge-test');
+  if(!document.getElementById('aquestAhmadUniformSectionStyle')){
+   const uniformStyle=document.createElement('style');
+   uniformStyle.id='aquestAhmadUniformSectionStyle';
+   uniformStyle.textContent=`
+    .invite.aquest-edge-to-edge-test section:not(.greetings-section){
+     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
+     margin:18px auto 30px!important;padding:24px 20px!important;
+    }
+    .invite.aquest-edge-to-edge-test .greetings-section{
+     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
+     margin:18px auto 30px!important;padding:24px 20px!important;
+    }
+    @media(max-width:480px){
+     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - 20px)!important;max-width:540px!important;
+      margin:18px 10px 24px!important;padding:20px 14px!important;
+     }
+    }`;
+   document.head.appendChild(uniformStyle);
+  }
   const fallbackCover=sampleWeddingPhotos.coverPhoto;
   const coverBackground=d.coverPhoto||d.groomPhoto||fallbackCover;
   const applyCoverBackground=src=>{
