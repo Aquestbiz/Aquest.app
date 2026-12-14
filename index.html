@@ -1834,7 +1834,135 @@ function repairDemoImages(root){
   },{once:true});
  });
 }
-function previewTemplate(templateId){const t=templates.find(x=>x.id===templateId);if(!t)return;const sample={...sampleWeddingPhotos,templateId:t.id,groom:'Aditya',bride:'Alya',groomFather:'Bapak Ahmad',groomMother:'Ibu Siti',brideFather:'Bapak Hasan',brideMother:'Ibu Aminah',eventDate:'2030-05-01',eventTime:'10:00',eventLocation:'Gedung Pernikahan · Kota Anda',akadDate:'2030-05-01',akadTime:'08:00',akadLocation:'Masjid / lokasi akad · Kota Anda',resepsiDate:'2030-05-01',resepsiTime:'11:00',resepsiLocation:'Gedung resepsi · Kota Anda',giftBankName:'BCA',giftAccountNumber:'1234567890',giftAccountName:'Aditya & Alya',giftWalletName:'DANA',giftWalletNumber:'081234567890',story:'Dengan penuh rasa syukur, kami mengundang keluarga dan sahabat untuk merayakan hari bahagia kami.'};$('previewBody').innerHTML=invitationMarkup(sample,'template-preview');repairDemoImages($('previewBody'));$('usePreviewTemplate').textContent='Gunakan template ini · '+money(t.price);$('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),'template-preview',false);$('usePreviewTemplate').onclick=()=>{$('preview').close();openEditor('',t)}}
+function ensureAquestReferenceStyle(){
+ if(!document.getElementById('aquestAhmadUniformSectionStyle')){
+   const uniformStyle=document.createElement('style');
+   uniformStyle.id='aquestAhmadUniformSectionStyle';
+   uniformStyle.textContent=`
+    .invite.aquest-edge-to-edge-test section:not(.greetings-section){
+     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
+     margin:18px auto 30px!important;padding:24px 20px!important;
+    }
+    .invite.aquest-edge-to-edge-test .greetings-section{
+     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
+     margin:18px auto 30px!important;padding:24px 20px!important;
+    }
+    @media(max-width:480px){
+     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - 20px)!important;max-width:540px!important;
+      margin:18px 10px 24px!important;padding:20px 14px!important;
+     }
+    }
+    /* Responsif tema undangan untuk tablet, laptop, dan desktop */
+    .invite.aquest-edge-to-edge-test{
+     width:100%!important;max-width:100%!important;margin:0 auto!important;
+     padding:clamp(28px,4vw,58px) 0 0!important;
+     border-radius:0!important;
+    }
+    .invite.aquest-edge-to-edge-test section,
+    .invite.aquest-edge-to-edge-test .greetings-section{
+     width:calc(100% - 32px)!important;max-width:760px!important;
+     margin:clamp(20px,3vw,34px) auto!important;
+     padding:clamp(24px,3vw,38px)!important;
+    }
+    .invite.aquest-edge-to-edge-test img,
+    .invite.aquest-edge-to-edge-test video,
+    .invite.aquest-edge-to-edge-test iframe{
+     max-width:100%;height:auto;
+    }
+    .invite.aquest-edge-to-edge-test .qris,
+    .invite.aquest-edge-to-edge-test .gallery,
+    .invite.aquest-edge-to-edge-test .photo-gallery{
+     margin-left:auto;margin-right:auto;
+    }
+    @media(min-width:1025px){
+     .invite.aquest-edge-to-edge-test{padding-top:64px!important}
+     .invite.aquest-edge-to-edge-test section,
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      max-width:860px!important;padding:42px 48px!important;
+      margin:34px auto!important;
+     }
+     .invite.aquest-edge-to-edge-test h1{font-size:clamp(38px,4vw,54px)}
+     .invite.aquest-edge-to-edge-test p{font-size:15px;line-height:1.9}
+    }
+    @media(min-width:641px) and (max-width:1024px){
+     .invite.aquest-edge-to-edge-test{padding-top:34px!important}
+     .invite.aquest-edge-to-edge-test section,
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - 48px)!important;max-width:720px!important;
+      padding:30px 28px!important;margin:26px auto!important;
+     }
+     .invite.aquest-edge-to-edge-test h1{font-size:clamp(32px,4.5vw,44px)}
+    }
+    @media(max-width:640px){
+     .invite.aquest-edge-to-edge-test{padding-top:0!important}
+     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - 20px)!important;max-width:540px!important;
+      margin:18px 10px 24px!important;padding:20px 14px!important;
+     }
+    }
+    @media(min-width:641px){
+     #public,#public>.content,#publicContent{
+      width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test{
+      display:block!important;width:100vw!important;max-width:none!important;
+      margin:0 0 0 calc(50% - 50vw)!important;padding:clamp(34px,5vw,70px) 0 0!important;
+      border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
+     }
+     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - clamp(48px,8vw,140px))!important;
+      max-width:1120px!important;margin:clamp(26px,3vw,42px) auto!important;
+      padding:clamp(30px,3.5vw,52px)!important;
+     }
+    }
+    @media(min-width:641px) and (max-width:1024px){
+     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
+     .invite.aquest-edge-to-edge-test .greetings-section{
+      width:calc(100% - 56px)!important;max-width:900px!important;
+      margin:26px auto!important;padding:30px 28px!important;
+     }
+    }
+
+
+    /* Gradasi champagne lembut untuk kartu-kartu elemen undangan Ahmad. */
+     #publicContent>.invite.aquest-edge-to-edge-test section,
+     #publicContent>.invite.aquest-edge-to-edge-test .greetings-section{
+      background-image:linear-gradient(145deg,rgba(255,253,248,.98) 0%,rgba(248,240,224,.97) 52%,rgba(232,216,187,.94) 100%)!important;
+      border-color:rgba(190,157,102,.42)!important;
+      box-shadow:0 10px 28px rgba(105,78,39,.10),inset 0 1px 0 rgba(255,255,255,.8)!important;
+     }
+     #publicContent>.invite.aquest-edge-to-edge-test :is(.rsvp-section,.signature-rsvp,.floral-rsvp,.romantic-rsvp,.royal-rsvp){
+      background-image:linear-gradient(135deg,#fffdf8 0%,#f6ead4 55%,#e9d6b3 100%)!important;
+      border-color:rgba(190,157,102,.48)!important;
+     }
+     /* Kisah Kami: foto zig-zag dengan ornamen bunga emas. */
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos:before{content:"";position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9;background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 500' preserveAspectRatio='none'%3E%3Cpath d='M50 0 C8 35 92 65 50 100 S8 165 50 200 S92 265 50 300 S8 365 50 400 S92 465 50 500' fill='none' stroke='%23b8872f' stroke-width='1.1'/%3E%3Cpath d='M50 42 Q24 20 19 42 Q37 53 50 42 M50 82 Q76 60 81 82 Q63 93 50 82 M50 142 Q24 120 19 142 Q37 153 50 142 M50 182 Q76 160 81 182 Q63 193 50 182 M50 242 Q24 220 19 242 Q37 253 50 242 M50 282 Q76 260 81 282 Q63 293 50 282 M50 342 Q24 320 19 342 Q37 353 50 342 M50 382 Q76 360 81 382 Q63 393 50 382 M50 442 Q24 420 19 442 Q37 453 50 442' fill='%23dfc27a' stroke='%23b8872f' stroke-width='.7'/%3E%3C/svg%3E")}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{z-index:1;width:min(68vw,310px);aspect-ratio:1/1;padding:10px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{top:-10px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{bottom:-10px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{width:100%;height:100%;aspect-ratio:1/1;border-radius:50%;object-fit:cover}
+     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:min(68vw,245px);padding:8px;border-radius:50%}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{border-radius:50%}}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{position:relative;isolation:isolate;box-sizing:border-box;width:min(76%,390px);padding:9px;border:1.5px solid #c69b45;border-radius:30px;background:linear-gradient(135deg,#fff7df,#c99b43 28%,#f9e8b5 52%,#a97827 78%,#f8e8bd);box-shadow:0 10px 24px rgba(127,91,29,.18)}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{position:absolute;z-index:2;left:50%;transform:translateX(-50%);color:#b8872f;text-shadow:0 1px 0 #fff1c4,0 1px 3px rgba(90,58,12,.3);font-family:Georgia,serif;font-size:21px;line-height:1;letter-spacing:18px;white-space:pre;pointer-events:none}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{content:"✿   ❀   ✿";top:-11px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{content:"❀   ✿   ❀";bottom:-11px}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(odd){align-self:flex-end}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(even){align-self:flex-start}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;width:100%;height:clamp(190px,42vw,310px);object-fit:cover;border-radius:22px}
+     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:22px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:82%;padding:7px;border-radius:25px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{font-size:18px;letter-spacing:13px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{height:clamp(175px,58vw,250px);border-radius:18px}}
+     /* Final circle lock: override template image sizing and frame defaults. */
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{box-sizing:border-box!important;width:280px!important;height:280px!important;min-width:280px!important;max-width:280px!important;min-height:280px!important;max-height:280px!important;flex:0 0 280px!important;aspect-ratio:1/1!important;padding:10px!important;border-radius:50%!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame>.aquest-story-photo{display:block!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;flex:none!important;object-fit:cover!important;border-radius:50%!important}
+     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:220px!important;height:220px!important;min-width:220px!important;max-width:220px!important;min-height:220px!important;max-height:220px!important;flex-basis:220px!important;padding:8px!important;border-radius:50%!important}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame>.aquest-story-photo{width:100%!important;height:100%!important;border-radius:50%!important}}`;
+   document.head.appendChild(uniformStyle);
+  }
+}
+function previewTemplate(templateId){const t=templates.find(x=>x.id===templateId);if(!t)return;const sample={...sampleWeddingPhotos,templateId:t.id,groom:'Aditya',bride:'Alya',groomFather:'Bapak Ahmad',groomMother:'Ibu Siti',brideFather:'Bapak Hasan',brideMother:'Ibu Aminah',eventDate:'2030-05-01',eventTime:'10:00',eventLocation:'Gedung Pernikahan · Kota Anda',akadDate:'2030-05-01',akadTime:'08:00',akadLocation:'Masjid / lokasi akad · Kota Anda',resepsiDate:'2030-05-01',resepsiTime:'11:00',resepsiLocation:'Gedung resepsi · Kota Anda',giftBankName:'BCA',giftAccountNumber:'1234567890',giftAccountName:'Aditya & Alya',giftWalletName:'DANA',giftWalletNumber:'081234567890',story:'Dengan penuh rasa syukur, kami mengundang keluarga dan sahabat untuk merayakan hari bahagia kami.'};$('previewBody').innerHTML=invitationMarkup(sample,'template-preview');if(t.id==='aquest-arin-romantic'){ensureAquestReferenceStyle();const demoInvite=$('previewBody').querySelector('.invite');demoInvite?.classList.add('aquest-edge-to-edge-test');const story=[...demoInvite.querySelectorAll('.romantic-story')].find(section=>[...section.querySelectorAll('h2')].some(h=>h.textContent.trim().toLowerCase()==='kisah kami'));if(story&&!story.querySelector('.aquest-story-photos')){const photos=document.createElement('div');photos.className='aquest-story-photos';[sample.groomPhoto||sampleWeddingPhotos.groomPhoto,sample.bridePhoto||sampleWeddingPhotos.bridePhoto,sample.coverPhoto||sampleWeddingPhotos.coverPhoto].forEach((src,index)=>{const frame=document.createElement('div');frame.className='aquest-story-frame';const img=document.createElement('img');img.className='aquest-story-photo';img.src=src;img.alt=['Foto mempelai pria','Foto mempelai wanita','Foto sampul undangan'][index];img.loading='lazy';frame.appendChild(img);photos.appendChild(frame)});story.appendChild(photos)}}repairDemoImages($('previewBody'));$('usePreviewTemplate').textContent='Gunakan template ini · '+money(t.price);$('preview').showModal();bindSignature($('previewBody'));bindElegant($('previewBody'));bindRomantic($('previewBody'));bindRoyal($('previewBody'));startInvitationCountdown($('previewBody'));bindRsvp($('previewBody'),'template-preview',false);$('usePreviewTemplate').onclick=()=>{$('preview').close();openEditor('',t)}}
 async function loadTemplateCatalog(seedIfEmpty=false){
  const fallback=templates.map(t=>({...t,active:true}));
  try{
@@ -2595,133 +2723,8 @@ async function setupInvitationScrollEffects(root){
 }
 async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);const invitationRoot=$('publicContent').querySelector('.invite');if(invitationRoot){if(id==='-P8jgNLuEWvPNmirZ6pI'||d.templateId==='aquest-arin-romantic'){
   invitationRoot.classList.add('aquest-edge-to-edge-test');
-  if(!document.getElementById('aquestAhmadUniformSectionStyle')){
-   const uniformStyle=document.createElement('style');
-   uniformStyle.id='aquestAhmadUniformSectionStyle';
-   uniformStyle.textContent=`
-    .invite.aquest-edge-to-edge-test section:not(.greetings-section){
-     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
-     margin:18px auto 30px!important;padding:24px 20px!important;
-    }
-    .invite.aquest-edge-to-edge-test .greetings-section{
-     box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:540px!important;
-     margin:18px auto 30px!important;padding:24px 20px!important;
-    }
-    @media(max-width:480px){
-     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      width:calc(100% - 20px)!important;max-width:540px!important;
-      margin:18px 10px 24px!important;padding:20px 14px!important;
-     }
-    }
-    /* Responsif tema undangan untuk tablet, laptop, dan desktop */
-    .invite.aquest-edge-to-edge-test{
-     width:100%!important;max-width:100%!important;margin:0 auto!important;
-     padding:clamp(28px,4vw,58px) 0 0!important;
-     border-radius:0!important;
-    }
-    .invite.aquest-edge-to-edge-test section,
-    .invite.aquest-edge-to-edge-test .greetings-section{
-     width:calc(100% - 32px)!important;max-width:760px!important;
-     margin:clamp(20px,3vw,34px) auto!important;
-     padding:clamp(24px,3vw,38px)!important;
-    }
-    .invite.aquest-edge-to-edge-test img,
-    .invite.aquest-edge-to-edge-test video,
-    .invite.aquest-edge-to-edge-test iframe{
-     max-width:100%;height:auto;
-    }
-    .invite.aquest-edge-to-edge-test .qris,
-    .invite.aquest-edge-to-edge-test .gallery,
-    .invite.aquest-edge-to-edge-test .photo-gallery{
-     margin-left:auto;margin-right:auto;
-    }
-    @media(min-width:1025px){
-     .invite.aquest-edge-to-edge-test{padding-top:64px!important}
-     .invite.aquest-edge-to-edge-test section,
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      max-width:860px!important;padding:42px 48px!important;
-      margin:34px auto!important;
-     }
-     .invite.aquest-edge-to-edge-test h1{font-size:clamp(38px,4vw,54px)}
-     .invite.aquest-edge-to-edge-test p{font-size:15px;line-height:1.9}
-    }
-    @media(min-width:641px) and (max-width:1024px){
-     .invite.aquest-edge-to-edge-test{padding-top:34px!important}
-     .invite.aquest-edge-to-edge-test section,
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      width:calc(100% - 48px)!important;max-width:720px!important;
-      padding:30px 28px!important;margin:26px auto!important;
-     }
-     .invite.aquest-edge-to-edge-test h1{font-size:clamp(32px,4.5vw,44px)}
-    }
-    @media(max-width:640px){
-     .invite.aquest-edge-to-edge-test{padding-top:0!important}
-     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      width:calc(100% - 20px)!important;max-width:540px!important;
-      margin:18px 10px 24px!important;padding:20px 14px!important;
-     }
-    }
-    @media(min-width:641px){
-     #public,#public>.content,#publicContent{
-      width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
-     }
-     #publicContent>.invite.aquest-edge-to-edge-test{
-      display:block!important;width:100vw!important;max-width:none!important;
-      margin:0 0 0 calc(50% - 50vw)!important;padding:clamp(34px,5vw,70px) 0 0!important;
-      border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
-     }
-     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      width:calc(100% - clamp(48px,8vw,140px))!important;
-      max-width:1120px!important;margin:clamp(26px,3vw,42px) auto!important;
-      padding:clamp(30px,3.5vw,52px)!important;
-     }
-    }
-    @media(min-width:641px) and (max-width:1024px){
-     .invite.aquest-edge-to-edge-test section:not(.greetings-section),
-     .invite.aquest-edge-to-edge-test .greetings-section{
-      width:calc(100% - 56px)!important;max-width:900px!important;
-      margin:26px auto!important;padding:30px 28px!important;
-     }
-    }
-
-
-    /* Gradasi champagne lembut untuk kartu-kartu elemen undangan Ahmad. */
-     #publicContent>.invite.aquest-edge-to-edge-test section,
-     #publicContent>.invite.aquest-edge-to-edge-test .greetings-section{
-      background-image:linear-gradient(145deg,rgba(255,253,248,.98) 0%,rgba(248,240,224,.97) 52%,rgba(232,216,187,.94) 100%)!important;
-      border-color:rgba(190,157,102,.42)!important;
-      box-shadow:0 10px 28px rgba(105,78,39,.10),inset 0 1px 0 rgba(255,255,255,.8)!important;
-     }
-     #publicContent>.invite.aquest-edge-to-edge-test :is(.rsvp-section,.signature-rsvp,.floral-rsvp,.romantic-rsvp,.royal-rsvp){
-      background-image:linear-gradient(135deg,#fffdf8 0%,#f6ead4 55%,#e9d6b3 100%)!important;
-      border-color:rgba(190,157,102,.48)!important;
-     }
-     /* Kisah Kami: foto zig-zag dengan ornamen bunga emas. */
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;margin:24px auto 4px;width:100%;max-width:620px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos:before{content:"";position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9;background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 500' preserveAspectRatio='none'%3E%3Cpath d='M50 0 C8 35 92 65 50 100 S8 165 50 200 S92 265 50 300 S8 365 50 400 S92 465 50 500' fill='none' stroke='%23b8872f' stroke-width='1.1'/%3E%3Cpath d='M50 42 Q24 20 19 42 Q37 53 50 42 M50 82 Q76 60 81 82 Q63 93 50 82 M50 142 Q24 120 19 142 Q37 153 50 142 M50 182 Q76 160 81 182 Q63 193 50 182 M50 242 Q24 220 19 242 Q37 253 50 242 M50 282 Q76 260 81 282 Q63 293 50 282 M50 342 Q24 320 19 342 Q37 353 50 342 M50 382 Q76 360 81 382 Q63 393 50 382 M50 442 Q24 420 19 442 Q37 453 50 442' fill='%23dfc27a' stroke='%23b8872f' stroke-width='.7'/%3E%3C/svg%3E")}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{z-index:1;width:min(68vw,310px);aspect-ratio:1/1;padding:10px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{top:-10px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{bottom:-10px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{width:100%;height:100%;aspect-ratio:1/1;border-radius:50%;object-fit:cover}
-     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:min(68vw,245px);padding:8px;border-radius:50%}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{border-radius:50%}}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{position:relative;isolation:isolate;box-sizing:border-box;width:min(76%,390px);padding:9px;border:1.5px solid #c69b45;border-radius:30px;background:linear-gradient(135deg,#fff7df,#c99b43 28%,#f9e8b5 52%,#a97827 78%,#f8e8bd);box-shadow:0 10px 24px rgba(127,91,29,.18)}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{position:absolute;z-index:2;left:50%;transform:translateX(-50%);color:#b8872f;text-shadow:0 1px 0 #fff1c4,0 1px 3px rgba(90,58,12,.3);font-family:Georgia,serif;font-size:21px;line-height:1;letter-spacing:18px;white-space:pre;pointer-events:none}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before{content:"✿   ❀   ✿";top:-11px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{content:"❀   ✿   ❀";bottom:-11px}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(odd){align-self:flex-end}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:nth-child(even){align-self:flex-start}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{display:block;width:100%;height:clamp(190px,42vw,310px);object-fit:cover;border-radius:22px}
-     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photos{gap:22px;margin-top:20px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:82%;padding:7px;border-radius:25px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:before,#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame:after{font-size:18px;letter-spacing:13px}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-photo{height:clamp(175px,58vw,250px);border-radius:18px}}
-     /* Final circle lock: override template image sizing and frame defaults. */
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{box-sizing:border-box!important;width:280px!important;height:280px!important;min-width:280px!important;max-width:280px!important;min-height:280px!important;max-height:280px!important;flex:0 0 280px!important;aspect-ratio:1/1!important;padding:10px!important;border-radius:50%!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
-     #publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame>.aquest-story-photo{display:block!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;flex:none!important;object-fit:cover!important;border-radius:50%!important}
-     @media(max-width:640px){#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame{width:220px!important;height:220px!important;min-width:220px!important;max-width:220px!important;min-height:220px!important;max-height:220px!important;flex-basis:220px!important;padding:8px!important;border-radius:50%!important}#publicContent>.invite.aquest-edge-to-edge-test .aquest-story-frame>.aquest-story-photo{width:100%!important;height:100%!important;border-radius:50%!important}}`;
-   document.head.appendChild(uniformStyle);
-  }
-  const storySection=[...invitationRoot.querySelectorAll('section')].find(section=>[...section.querySelectorAll('h2')].some(h=>h.textContent.trim().toLowerCase()==='kisah kami'));
+  ensureAquestReferenceStyle();
+    const storySection=[...invitationRoot.querySelectorAll('section')].find(section=>[...section.querySelectorAll('h2')].some(h=>h.textContent.trim().toLowerCase()==='kisah kami'));
   if(storySection&&!storySection.querySelector('.aquest-story-photos')){
    const storyPhotos=document.createElement('div');storyPhotos.className='aquest-story-photos';
    [d.groomPhoto||sampleWeddingPhotos.groomPhoto,d.bridePhoto||sampleWeddingPhotos.bridePhoto,d.coverPhoto||sampleWeddingPhotos.coverPhoto].forEach((src,index)=>{
