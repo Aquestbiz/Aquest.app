@@ -2450,14 +2450,18 @@ auth.onAuthStateChanged(async u=>{
  $('auth').classList.add('hide');
  $('authError').textContent='';
  let adminCheckError=null;
- try{await profile(u)}catch(e){console.warn('Profil pelanggan belum dapat disinkronkan:',e)}
- try{
-  const a=await db.ref('admins/'+u.uid).once('value');
-  isAdmin=a.val()===true;
- }catch(e){
+ // Sinkronisasi profil dan pemeriksaan hak admin berjalan bersamaan agar layar startup lebih singkat.
+ const accountChecks=await Promise.allSettled([
+  profile(u),
+  db.ref('admins/'+u.uid).once('value')
+ ]);
+ if(accountChecks[0].status==='rejected')console.warn('Profil pelanggan belum dapat disinkronkan:',accountChecks[0].reason);
+ if(accountChecks[1].status==='fulfilled'){
+  isAdmin=accountChecks[1].value.val()===true;
+ }else{
   isAdmin=false;
-  adminCheckError=e;
-  console.error('Pemeriksaan hak admin gagal:',e);
+  adminCheckError=accountChecks[1].reason;
+  console.error('Pemeriksaan hak admin gagal:',adminCheckError);
  }
  applyMaintenance(maintenanceSettings);
  const legacyAdminNav=$('adminNav');
