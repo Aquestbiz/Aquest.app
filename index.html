@@ -2478,12 +2478,17 @@ if ('serviceWorker' in navigator) {
   const loginInstallPrompt = document.getElementById('installLoginPrompt');
   let installPrompt = null;
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isMobile = () => /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || '');
   const setVisible = visible => {
     const show = visible && !isStandalone();
-    installButtons.forEach(button => button.classList.toggle('visible', show));
-    loginInstallPrompt?.classList.toggle('visible', show);
+    installButtons.forEach(button => {
+      const loginButton = button.id === 'installAppLoginBtn';
+      button.classList.toggle('visible', show && (!loginButton || isMobile()));
+    });
+    loginInstallPrompt?.classList.toggle('visible', show && isMobile());
   };
   if (isStandalone()) setVisible(false);
+  else if (isMobile()) setVisible(true);
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     installPrompt = event;
@@ -2505,9 +2510,11 @@ if ('serviceWorker' in navigator) {
     }
     const ua = navigator.userAgent || '';
     if (/iphone|ipad|ipod/i.test(ua)) {
-      alert('Untuk memasang aplikasi: tekan tombol Bagikan di Safari, lalu pilih Tambahkan ke Layar Utama.');
+      alert('Untuk memasang AQUEST: buka menu Bagikan di Safari, lalu pilih Tambahkan ke Layar Utama.');
+    } else if (/android/i.test(ua)) {
+      alert('Untuk memasang AQUEST: buka menu ⋮ di Chrome, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.');
     } else {
-      alert('Aplikasi belum siap dipasang. Pastikan website dibuka melalui Chrome, gunakan HTTPS, lalu muat ulang halaman.');
+      alert('Buka AQUEST melalui browser yang mendukung instalasi aplikasi, lalu pilih Instal aplikasi dari menu browser.');
     }
   }));
 })();
