@@ -2617,6 +2617,21 @@ async function loadPublic(id){$('startupScreen')?.classList.add('hide');$('auth'
     .invite.aquest-edge-to-edge-test{padding-bottom:0!important}
     .invite.aquest-edge-to-edge-test :is(footer,.aquest-brand-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){margin-bottom:0!important}
     .invite.aquest-edge-to-edge-test>.aquest-brand-footer{padding-bottom:0!important}
+    /* Pastikan footer menjadi elemen paling bawah tanpa ruang kosong setelahnya. */
+    .invite.aquest-edge-to-edge-test>:is(.signature-footer,.floral-footer,.romantic-footer,.royal-footer,.invite-footer){
+     margin:0!important;padding-bottom:0!important;
+    }
+    .invite.aquest-edge-to-edge-test>.aquest-brand-footer{
+     display:block!important;margin:0!important;padding:9px 10px 0!important;
+     min-height:0!important;line-height:1.2!important;
+    }
+    #public,#public>.content,#publicContent{
+     padding-bottom:0!important;margin-bottom:0!important;
+    }
+    #publicContent>.invite.aquest-edge-to-edge-test{
+     margin-bottom:0!important;padding-bottom:0!important;
+    }
+
 
     /* Responsif tema undangan untuk tablet, laptop, dan desktop */
     .invite.aquest-edge-to-edge-test{
