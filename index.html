@@ -1842,7 +1842,8 @@ function applyTemplateConfiguration(root,d={}){
  const universalFooter=document.createElement('div');universalFooter.innerHTML=footerMarkup;
  const finalFooter=universalFooter.firstElementChild;
  if(footerElements.length){footerElements[0].replaceWith(finalFooter);footerElements.slice(1).forEach(el=>el.remove());}else invite.appendChild(finalFooter);
- finalFooter.style.display=features.footer?'':'none';\n const sections=[...invite.querySelectorAll('section')];
+ finalFooter.style.display=features.footer?'':'none';
+ const sections=[...invite.querySelectorAll('section')];
  const sectionByHeading=(terms)=>sections.find(section=>terms.some(term=>(section.innerText||'').toLowerCase().includes(term)));
  const hide=(el,off)=>{if(el)el.style.display=off?'none':''};
  const rsvp=invite.querySelector('#rsvp')?.closest('section')||invite.querySelector('#rsvp')?.parentElement;
