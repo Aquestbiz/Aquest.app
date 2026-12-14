@@ -1475,6 +1475,12 @@ html.aquest-opening-lock body{position:fixed!important;inset:0!important;width:1
  #app .brand-lockup img{width:clamp(112px,34vw,130px)!important}
 }
 </style>
+
+<style id="AQUEST_CUSTOMER_LOGO_OUTLINE_ONLY">
+@media(max-width:900px){#app .brand-lockup img{padding:4px 8px!important;border:1px solid rgba(118,105,146,.58)!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;filter:none!important}}
+#app .mobile-theme-toggle .theme-toggle-icon,#adminApp .theme-toggle .theme-toggle-icon{width:20px;height:20px}
+#app .mobile-theme-toggle .theme-toggle-icon svg,#adminApp .theme-toggle .theme-toggle-icon svg{display:block;width:20px;height:20px}
+</style>
 </head>
 <body>
 <section id="startupScreen" role="status" aria-live="polite"><div class="startup-card"><div class="startup-logo">AQUEST TECH</div><div class="startup-caption">PREMIUM DIGITAL EXPERIENCE</div><div class="startup-spinner" aria-hidden="true"></div><p class="muted" style="margin:16px 0 0">Memeriksa sesi akun Anda...</p></div></section>
@@ -1957,6 +1963,9 @@ function websitesPage(){
    .website-vibe .wv-code{padding:17px 15px;color:#b6ccdc;font:11px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
    .website-vibe .wv-code .c{color:#6e91a8}.website-vibe .wv-code .k{color:#71dcf3}.website-vibe .wv-code .v{color:#c5f28b}.website-vibe .wv-code .s{color:#f2ca83}
    .website-vibe .website-services-heading h2{color:#293b50;font-weight:800;letter-spacing:-.6px}
+   .website-vibe .website-services-heading h2,.website-vibe .website-services-grid h3{color:#f4f8ff!important;text-shadow:0 0 18px rgba(184,243,107,.12)}
+   .website-vibe .website-services-heading .wv-section-label{color:#b8f36b!important}
+   .website-vibe .website-services-grid h3{color:#b8f36b!important}
    .website-vibe .website-services-heading .wv-section-label{color:#168eae;font-size:10px;font-weight:800;letter-spacing:2px}
    .website-vibe .website-services-grid{gap:15px}
    .website-vibe .website-services-grid>article{position:relative;overflow:hidden;min-height:310px;padding:21px;border:1px solid #1e4055!important;border-radius:18px;background:radial-gradient(circle at 100% 0,rgba(54,177,215,.13),transparent 38%),linear-gradient(145deg,#102235,#091522)!important;box-shadow:0 12px 30px rgba(5,22,38,.1);transition:transform .22s,border-color .22s,box-shadow .22s}
@@ -2645,7 +2654,7 @@ if ('serviceWorker' in navigator) {
  const adminButton=document.getElementById('adminThemeToggle');
  const readSaved=key=>{try{return localStorage.getItem(key)}catch{return null}};
  const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
- const icon=light=>light?'☾':'☀';
+ const icon=light=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg>';
  const label=light=>'Tema '+(light?'gelap':'terang');
  const paint=(button,light)=>{
   if(!button)return;
