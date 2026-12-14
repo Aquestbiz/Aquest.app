@@ -1828,6 +1828,7 @@ function applyTemplateConfiguration(root,d={}){
  invite.dataset.designCategory=config.designCategory||'classic-elegant';
  invite.dataset.palette=config.palette||'champagne';
  invite.style.borderColor=primary;
+ if(!document.getElementById('aquestTemplatePaletteStyle')){const style=document.createElement('style');style.id='aquestTemplatePaletteStyle';style.textContent='.invite .invite-footer,.invite .signature-footer,.invite .floral-footer,.invite .romantic-footer,.invite .royal-footer,.invite .signature-event,.invite .parents-info,.invite .guest-greeting{border-color:var(--aquest-template-primary)!important}.invite .btn.primary,.invite .rsvp-form .btn{background:var(--aquest-template-primary)!important;border-color:var(--aquest-template-primary)!important}.invite a{color:var(--aquest-template-primary)}.invite .gallery img,.invite .signature-gallery img{outline:1px solid var(--aquest-template-primary)}';document.head.appendChild(style)}
  const sections=[...invite.querySelectorAll('section')];
  const sectionByHeading=(terms)=>sections.find(section=>terms.some(term=>(section.innerText||'').toLowerCase().includes(term)));
  const hide=(el,off)=>{if(el)el.style.display=off?'none':''};
@@ -1855,7 +1856,8 @@ function applyTemplateConfiguration(root,d={}){
   const node=document.createElement('section');node.className='aquest-config-quran';node.innerHTML='<h2>Ayat Al-Qur’an</h2><p dir="rtl" style="font-size:23px;line-height:1.9">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p><p>“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu.” (QS. Ar-Rum: 21)</p>';
   const footer=invite.querySelector('footer,.invite-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer');invite.insertBefore(node,footer||null);
  }
- const greetings=invite.querySelector('.greetings-section');
+ let greetings=invite.querySelector('.greetings-section');
+ if(features.greetings&&!greetings){const node=document.createElement('section');node.className='greetings-section';node.innerHTML='<div style="text-align:center;font-size:20px">♡</div><h2>Ucapan & Doa</h2><p>Kirimkan ucapan dan doa terbaik untuk kedua mempelai.</p><form class="greetings-form" id="greetingsForm"><label>Nama Anda</label><input class="field" name="guestName" maxlength="80" required placeholder="Tuliskan nama Anda"><label>Ucapan dan doa</label><textarea class="field" name="message" rows="3" maxlength="500" required placeholder="Tuliskan ucapan dan doa..."></textarea><button class="btn primary" type="submit">Kirim Ucapan</button></form><div id="greetingsList" class="greetings-list"></div>';const footer=invite.querySelector('footer,.invite-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer');invite.insertBefore(node,footer||null);greetings=node}
  hide(greetings,!features.greetings);
  const music= root.querySelector('#aquestMusicToggle')||document.querySelector('#aquestMusicToggle');
  if(music)music.style.display=features.music?'':'none';
