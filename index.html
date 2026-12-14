@@ -2025,7 +2025,7 @@ async function loadTemplateCatalog(seedIfEmpty=false){
   delete stored._deleted;
   // Saat admin masuk, simpan semua template bawaan yang belum ada di katalog.
   // Penanda _deleted mencegah template yang sengaja dihapus muncul kembali.
-  if(isAdmin){
+  if(isAdmin&&!snap.exists()){
    const missing={};
    fallback.forEach(t=>{
     if(!Object.prototype.hasOwnProperty.call(stored,t.id)&&!deleted[t.id]){
@@ -2043,7 +2043,7 @@ async function loadTemplateCatalog(seedIfEmpty=false){
    Object.assign(stored,initial);
   }
   templates=Object.entries(stored).filter(([id,t])=>id!=='_deleted'&&!(t&&t._isDeleted)).map(([id,t])=>({...t,id,active:t.active!==false}));
-  fallback.forEach(t=>{
+  if(!snap.exists())fallback.forEach(t=>{
    if(!deleted[t.id]&&!hidden.has(t.id)&&!templates.some(x=>x.id===t.id))templates.push(t);
   });
  }catch(err){
