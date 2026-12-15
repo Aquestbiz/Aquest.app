@@ -2663,22 +2663,23 @@ async function adminUsers(){
  render();
 }
 async function adminInvitations(){
- const snap=await db.ref('publicInvitations').once('value'),items=Object.entries(snap.val()||{});
- $('adminContent').innerHTML=adminHeading('Semua Undangan','Daftar undangan yang telah diterbitkan. Menghapus undangan juga menghapus RSVP terkait, tetapi riwayat pembayaran tetap disimpan.')+
- (items.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PASANGAN</th><th>TANGGAL</th><th>PEMILIK UID</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>'+items.map(([id,d])=>'<tr><td>'+esc(d.groom||'-')+' & '+esc(d.bride||'-')+'</td><td>'+esc(d.eventDate||'-')+'</td><td>'+esc(d.ownerUid||'-')+'</td><td>'+status(d.status||'published')+'</td><td><button class="btn" data-delete-invitation="'+esc(id)+'">Hapus</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada undangan terbit.</div>');
- document.querySelectorAll('[data-delete-invitation]').forEach(b=>b.onclick=async()=>{
-  if(!isAdmin)return;
-  const id=b.dataset.deleteInvitation,inv=items.find(x=>x[0]===id)?.[1]||{},ownerUid=inv.ownerUid;
-  if(!confirm('Hapus undangan ini beserta seluruh data RSVP-nya? Riwayat pembayaran dan akun pelanggan tidak akan dihapus. Tindakan ini tidak dapat dibatalkan.'))return;
-  b.disabled=true;
-  try{
-   const updates=[db.ref('publicInvitations/'+id).remove(),db.ref('rsvps/'+id).remove()];
-   if(ownerUid)updates.push(db.ref('invitations/'+ownerUid+'/'+id).remove());
-   await Promise.all(updates);
-   toast('Undangan dan RSVP terkait berhasil dihapus. Riwayat pembayaran tetap tersimpan.');
-   await adminInvitations();
-  }catch(e){b.disabled=false;toast('Gagal menghapus undangan: '+e.message)}
- });
+ const snap=await db.ref('publicInvitations').once('value');
+ const items=Object.entries(snap.val()||{}).filter(([,d])=>d&&typeof d==='object').map(([id,d])=>({id,...d}));
+ items.sort((a,b)=>Number(b.publishedAt||b.createdAt||b.updatedAt||0)-Number(a.publishedAt||a.createdAt||a.updatedAt||0));
+ const total=items.length,published=items.filter(x=>x.status==='published'||!x.status).length,other=total-published;
+ const dateLabel=value=>{if(!value)return '-';const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})};
+ const rows=items.map(inv=>{
+  const couple=[inv.groom||'Mempelai Pria',inv.bride||'Mempelai Wanita'].join(' & ');
+  const state=inv.status||'published';
+  const search=[couple,inv.ownerUid,inv.templateName,inv.templateId,inv.eventDate,inv.eventLocation,inv.id].join(' ').toLowerCase();
+  return '<article class="admin-invitation-row" data-invitation-row data-status="'+esc(state)+'" data-search="'+esc(search)+'"><div class="admin-invitation-main"><div class="admin-invitation-avatar">♡</div><div class="admin-invitation-info"><h3>'+esc(couple)+'</h3><p>'+esc(inv.templateName||inv.templateId||'Template undangan')+'</p><small>'+esc(inv.id)+'</small></div></div><div class="admin-invitation-meta"><span class="admin-invitation-label">Tanggal acara</span><strong>'+esc(dateLabel(inv.eventDate))+'</strong><span class="admin-invitation-location">'+esc(inv.eventLocation||'Lokasi belum diisi')+'</span></div><div class="admin-invitation-owner"><span class="admin-invitation-label">Pemilik UID</span><span title="'+esc(inv.ownerUid||'-')+'">'+esc(inv.ownerUid||'-')+'</span></div><div class="admin-invitation-actions">'+status(state)+'<div class="actions"><a class="btn" href="./?invite='+encodeURIComponent(inv.id)+'" target="_blank" rel="noopener">Lihat</a><button class="btn" data-delete-invitation="'+esc(inv.id)+'">Hapus</button></div></div></article>';
+ }).join('');
+ $('adminContent').innerHTML=adminHeading('Semua Undangan','Kelola seluruh undangan pada katalog publik. Cari pasangan, filter status, lihat undangan, atau hapus undangan beserta RSVP terkait.')+
+ '<section class="admin-invitations" id="admin-invitations"><div class="admin-invitations-stats"><div class="admin-invitations-stat"><span>Total undangan</span><strong>'+total+'</strong></div><div class="admin-invitations-stat"><span>Telah diterbitkan</span><strong>'+published+'</strong></div><div class="admin-invitations-stat"><span>Status lainnya</span><strong>'+other+'</strong></div></div><div class="admin-invitations-toolbar"><div><label for="adminInvitationSearch">Cari undangan</label><input class="field" id="adminInvitationSearch" type="search" placeholder="Nama pasangan, UID, template, atau ID..."></div><div><label for="adminInvitationStatus">Filter status</label><select class="field" id="adminInvitationStatus"><option value="all">Semua status</option><option value="published">Diterbitkan</option><option value="draft">Draft</option><option value="pending_payment">Menunggu pembayaran</option></select></div><div class="admin-invitations-result" id="adminInvitationResult">'+total+' undangan</div></div><div class="admin-invitations-list" id="adminInvitationList">'+(items.length?rows:'<div class="empty">Belum ada undangan di katalog publik.</div>')+'</div><div class="empty hide" id="adminInvitationEmpty">Tidak ada undangan yang cocok dengan pencarian atau filter.</div></section>';
+ const searchInput=$('adminInvitationSearch'),filter=$('adminInvitationStatus'),list=$('adminInvitationList'),empty=$('adminInvitationEmpty'),result=$('adminInvitationResult');
+ const applyFilters=()=>{const query=String(searchInput?.value||'').trim().toLowerCase(),state=filter?.value||'all';let visible=0;list?.querySelectorAll('[data-invitation-row]').forEach(row=>{const match=(!query||(row.dataset.search||'').includes(query))&&(state==='all'||row.dataset.status===state);row.classList.toggle('hide',!match);if(match)visible++});if(result)result.textContent=visible+' dari '+total+' undangan';if(empty)empty.classList.toggle('hide',visible!==0||!total);if(list)list.classList.toggle('hide',visible===0&&total>0)};
+ searchInput?.addEventListener('input',applyFilters);filter?.addEventListener('change',applyFilters);
+ document.querySelectorAll('[data-delete-invitation]').forEach(button=>button.onclick=async()=>{if(!isAdmin)return;const id=button.dataset.deleteInvitation,inv=items.find(x=>x.id===id)||{},ownerUid=inv.ownerUid;if(!confirm('Hapus undangan ini beserta seluruh data RSVP-nya? Riwayat pembayaran dan akun pelanggan tidak akan dihapus. Tindakan ini tidak dapat dibatalkan.'))return;button.disabled=true;try{const updates=[db.ref('publicInvitations/'+id).remove(),db.ref('rsvps/'+id).remove()];if(ownerUid)updates.push(db.ref('invitations/'+ownerUid+'/'+id).remove());await Promise.all(updates);toast('Undangan dan RSVP terkait berhasil dihapus. Riwayat pembayaran tetap tersimpan.');await adminInvitations()}catch(error){button.disabled=false;toast('Gagal menghapus undangan: '+error.message)}});
 }
 async function adminRsvps(){
  const [rsvpSnap,inviteSnap]=await Promise.all([db.ref('rsvps').once('value'),db.ref('publicInvitations').once('value')]);
