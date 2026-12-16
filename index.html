@@ -1819,7 +1819,8 @@ function invitationMarkup(d,id){
  const theme=selectedTemplate?.style||legacyTemplateStyles[d.templateId]||(['classic','silver','rose','islamic'].includes(d.templateId)?d.templateId:'classic');
  const photos=[d.gallery1,d.gallery2,d.gallery3,d.gallery4,d.gallery5].filter(Boolean);
  const isIslamic=theme==='islamic';
- if(d.templateId==='aquest-dark-cinematic')return darkCinematicInvitationMarkup(d,id,guest);\n  if(d.templateId==='aquest-signature')return signatureInvitationMarkup(d,id,guest);
+ if(d.templateId==='aquest-dark-cinematic')return darkCinematicInvitationMarkup(d,id,guest);
+  if(d.templateId==='aquest-signature')return signatureInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-elegant')return elegantInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-romantic')return romanticInvitationMarkup(d,id,guest);
  if(d.templateId==='aquest-royal-blue')return royalInvitationMarkup(d,id,guest);
