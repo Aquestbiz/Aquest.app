@@ -2979,6 +2979,7 @@ function bindInvitationMusic(root,d,options={}){
  const paint=()=>{const playing=!audio.paused&&!audio.ended;control.classList.toggle('is-playing',playing);control.setAttribute('aria-pressed',String(playing));control.setAttribute('aria-label',playing?'Hentikan musik':'Putar musik');};
  audio.addEventListener('play',paint);audio.addEventListener('pause',paint);audio.addEventListener('ended',paint);
  const start=()=>{control.style.display='inline-flex';if(!options.manualOnly&&audio.paused)audio.play().then(paint).catch(()=>paint());};
+ window.addEventListener('message',event=>{const frame=root.querySelector('.dark-cinematic-frame');if(event.origin===location.origin&&frame&&event.source===frame.contentWindow){if(event.data?.type==='aquest-dark-open')start();if(event.data?.type==='aquest-dark-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(1200,Math.min(event.data.height,16000))+'px';}});
  root.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(button&&button!==control&&/buka\s+undangan/i.test(button.textContent||''))start();
