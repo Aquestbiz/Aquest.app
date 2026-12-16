@@ -1811,6 +1811,7 @@ function darkCinematicInvitationMarkup(d,id,guest){
  const selected=templates.find(t=>t.id===d.templateId);
  const config=d.templateConfig||d.config||selected?.config||{};
  const features={rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true,footer:true,photoBackground:false,...(config.features||{})};
+ const isDarkCinematic=d.templateId==='aquest-dark-cinematic';
  const fields={embedded:'1',to:guest||'',groom:d.groom||'',bride:d.bride||'',groomFather:d.groomFather||'',groomMother:d.groomMother||'',brideFather:d.brideFather||'',brideMother:d.brideMother||'',coverPhoto:d.coverPhoto||'',groomPhoto:d.groomPhoto||'',bridePhoto:d.bridePhoto||'',gallery1:d.gallery1||'',gallery2:d.gallery2||'',gallery3:d.gallery3||'',gallery4:d.gallery4||'',gallery5:d.gallery5||'',gallery6:d.gallery6||'',akadDate:d.akadDate||d.eventDate||'',akadTime:d.akadTime||d.eventTime||'',resepsiDate:d.resepsiDate||d.eventDate||'',resepsiTime:d.resepsiTime||'',akadLocation:d.akadLocation||d.eventLocation||'',resepsiLocation:d.resepsiLocation||d.eventLocation||'',mapUrl:d.mapUrl||'',akadMapUrl:d.akadMapUrl||d.mapUrl||'',resepsiMapUrl:d.resepsiMapUrl||d.mapUrl||'',story:d.story||'',giftBankName:d.giftBankName||'',giftAccountNumber:d.giftAccountNumber||'',giftAccountName:d.giftAccountName||'',giftWalletName:d.giftWalletName||'',giftWalletNumber:d.giftWalletNumber||'',musicUrl:d.musicUrl||'',featureGallery:String(features.gallery),featureStory:String(features.story),featureGift:String(features.gift),featureMusic:String(features.music),featureQuran:String(features.quran),featureFooter:String(features.footer),featurePhotoBackground:String(features.photoBackground),primaryColor:config.primaryColor||'',accentColor:config.accentColor||''};
  const query=new URLSearchParams(Object.entries(fields).filter(([,v])=>v!=='')).toString();
  const rsvp=features.rsvp?'<section class="rsvp-section"><div class="rsvp-ornament">✦</div><h2>Konfirmasi Kehadiran</h2><p>Mohon konfirmasikan kehadiran Anda agar kami dapat mempersiapkan acara dengan baik.</p><form id="rsvp" class="rsvp-form"><label>Nama tamu</label><input class="field" name="guestName" value="'+esc(guest)+'" placeholder="Masukkan nama Anda" required maxlength="80"><label>Konfirmasi kehadiran</label><select class="field" name="attendance" required><option value="hadir">Insyaallah hadir</option><option value="tidak_hadir">Maaf, tidak dapat hadir</option><option value="ragu">Masih belum dapat memastikan</option></select><label>Jumlah tamu</label><input class="field" type="number" name="guests" min="1" max="10" value="1" required><label>Ucapan dan doa</label><textarea class="field" name="message" rows="3" maxlength="500" placeholder="Tuliskan ucapan atau doa untuk kedua mempelai..."></textarea><button class="btn primary" type="submit" style="width:100%">Kirim Konfirmasi</button><small class="rsvp-note">Terima kasih atas konfirmasi dan doa restu Anda.</small></form></section>':'';
@@ -1893,19 +1894,19 @@ function applyTemplateConfiguration(root,d={}){
  hide(galleryHeading,!features.gallery);
  const story=sectionByHeading(['kisah kami','our journey','our story']);
  hide(story,!features.story);
- if(features.story&&!story&&!invite.querySelector('.aquest-config-story')){
+ if(!isDarkCinematic&&features.story&&!story&&!invite.querySelector('.aquest-config-story')){
   const node=document.createElement('section');node.className='aquest-config-story';node.innerHTML='<h2>Kisah Kami</h2><p>'+esc(d.story||'Setiap pertemuan memiliki cerita. Dengan izin Allah SWT, kami melangkah bersama membangun keluarga.')+'</p>';
   const footer=invite.querySelector('footer,.invite-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer');invite.insertBefore(node,footer||null);
  }
  const gift=sectionByHeading(['wedding gift','hadiah pernikahan']);
  if(!features.gift)hide(gift,true);
- else if(!gift&&!invite.querySelector('.aquest-config-gift')&&(d.giftBankName||d.giftAccountNumber||d.giftWalletNumber)){
+ else if(!isDarkCinematic&&!gift&&!invite.querySelector('.aquest-config-gift')&&(d.giftBankName||d.giftAccountNumber||d.giftWalletNumber)){
   const node=document.createElement('section');node.className='aquest-config-gift';node.innerHTML='<h2>Wedding Gift</h2><p>'+esc([d.giftBankName,d.giftAccountNumber,d.giftAccountName].filter(Boolean).join(' · '))+'</p><p>'+esc([d.giftWalletName,d.giftWalletNumber].filter(Boolean).join(' · '))+'</p>';
   const footer=invite.querySelector('footer,.invite-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer');invite.insertBefore(node,footer||null);
  }
  const quran=sectionByHeading(['ayat al-qur','وَمِنْ آيَاتِهِ','bismillah']);
  if(!features.quran)hide(quran,true);
- else if(!quran&&!invite.querySelector('.aquest-config-quran')){
+ else if(!isDarkCinematic&&!quran&&!invite.querySelector('.aquest-config-quran')){
   const node=document.createElement('section');node.className='aquest-config-quran';node.innerHTML='<h2>Ayat Al-Qur’an</h2><p dir="rtl" style="font-size:23px;line-height:1.9">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p><p>“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu.” (QS. Ar-Rum: 21)</p>';
   const footer=invite.querySelector('footer,.invite-footer,.signature-footer,.floral-footer,.romantic-footer,.royal-footer');invite.insertBefore(node,footer||null);
  }
