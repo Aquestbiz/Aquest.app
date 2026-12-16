@@ -86,7 +86,7 @@ const akadTime=eventParams.get('akadTime')||eventTime;
 const resepsiTime=eventParams.get('resepsiTime')||'11:00';const resepsiDate=eventParams.get('resepsiDate')||eventDate;
 const eventDateObj=new Date(eventDate+'T'+eventTime+':00');
 const formatDate=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-document.getElementById('eventDateText').textContent=formatDate(eventDate);
+document.getElementById('eventDateText').textContent='Akad: '+formatDate(eventDate)+' · Resepsi: '+formatDate(resepsiDate);
 document.getElementById('akadTimeText').textContent=akadTime.replace(':','.')+' WIB – selesai';
 document.getElementById('resepsiTimeText').textContent=resepsiTime.replace(':','.')+' WIB – selesai';
 document.getElementById('akadLocationText').textContent=eventLocation;
