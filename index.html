@@ -1856,6 +1856,7 @@ function applyTemplateConfiguration(root,d={}){
  const template=templates.find(t=>t.id===d.templateId);
  const config=d.templateConfig||d.config||template?.config||{};
  const features={rsvp:true,gallery:true,story:true,gift:true,greetings:true,music:true,quran:true,footer:true,photoBackground:false,...(config.features||{})};
+ const isDarkCinematic=d.templateId==='aquest-dark-cinematic';
  const primary=/^#[0-9a-f]{6}$/i.test(config.primaryColor||'')?config.primaryColor:'#d6b779';
  const accent=/^#[0-9a-f]{6}$/i.test(config.accentColor||'')?config.accentColor:'#f5edda';
  invite.style.setProperty('--aquest-template-primary',primary);
