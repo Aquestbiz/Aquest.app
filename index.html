@@ -1806,7 +1806,7 @@ function bindRoyal(root){
 
 }
 
-if(!document.getElementById('aquestDarkCinematicFrameStyle')){const style=document.createElement('style');style.id='aquestDarkCinematicFrameStyle';style.textContent=".invite.aquest-dark-cinematic{max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:#090605!important;border:0!important;border-radius:0!important;overflow:visible!important}.aquest-dark-cinematic .dark-cinematic-frame{display:block;width:100%;height:1200px;min-height:1200px;border:0;background:#090605;overflow:visible}.aquest-dark-cinematic .rsvp-section{max-width:760px;margin:0 auto;padding:50px 20px;background:#090605;color:#f4e6d1;text-align:center}.aquest-dark-cinematic .rsvp-section h2{color:#f4d8ad;font-family:'Cormorant Garamond',serif}.aquest-dark-cinematic .rsvp-section p{color:#d6c7b4}";document.head.appendChild(style)}
+if(!document.getElementById('aquestDarkCinematicFrameStyle')){const style=document.createElement('style');style.id='aquestDarkCinematicFrameStyle';style.textContent=".invite.aquest-dark-cinematic{max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:#090605!important;border:0!important;border-radius:0!important;overflow:visible!important}.aquest-dark-cinematic .dark-cinematic-frame{display:block;width:100%;height:100svh;min-height:100svh;border:0;background:#090605;overflow:visible}.aquest-dark-cinematic .rsvp-section{max-width:760px;margin:0 auto;padding:50px 20px;background:#090605;color:#f4e6d1;text-align:center}.aquest-dark-cinematic .rsvp-section h2{color:#f4d8ad;font-family:'Cormorant Garamond',serif}.aquest-dark-cinematic .rsvp-section p{color:#d6c7b4}";document.head.appendChild(style)}
 function darkCinematicInvitationMarkup(d,id,guest){
  const selected=templates.find(t=>t.id===d.templateId);
  const config=d.templateConfig||d.config||selected?.config||{};
@@ -2989,7 +2989,7 @@ function bindInvitationMusic(root,d,options={}){
  const paint=()=>{const playing=!audio.paused&&!audio.ended;control.classList.toggle('is-playing',playing);control.setAttribute('aria-pressed',String(playing));control.setAttribute('aria-label',playing?'Hentikan musik':'Putar musik');};
  audio.addEventListener('play',paint);audio.addEventListener('pause',paint);audio.addEventListener('ended',paint);
  const start=()=>{control.style.display='inline-flex';if(!options.manualOnly&&audio.paused)audio.play().then(paint).catch(()=>paint());};
- window.addEventListener('message',event=>{const frame=root.querySelector('.dark-cinematic-frame');if(event.origin===location.origin&&frame&&event.source===frame.contentWindow){if(event.data?.type==='aquest-dark-open')start();if(event.data?.type==='aquest-dark-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(1200,Math.min(event.data.height,16000))+'px';}});
+ window.addEventListener('message',event=>{const frame=root.querySelector('.dark-cinematic-frame');if(event.origin===location.origin&&frame&&event.source===frame.contentWindow){if(event.data?.type==='aquest-dark-open')start();if(event.data?.type==='aquest-dark-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(window.innerHeight,Math.min(event.data.height,16000))+'px';}});
  root.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(button&&button!==control&&/buka\s+undangan/i.test(button.textContent||''))start();
